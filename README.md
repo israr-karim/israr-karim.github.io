@@ -13,7 +13,7 @@ Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtim
 - `index.html` — home page.
 - `grading-study.html` — write-up of the AI grading study.
 - `office-vision.html` — method, results and limits of the vision project.
-- `bangla-study.html` — design of the Bangla double-meanings test.
+- `bangla-study.html` — early findings from the Bangla double-meanings study.
 - `experience.html` — professional experience.
 - `styles.css` — layout, responsive styles, and accessibility preferences.
 - `favicon.svg` — site icon.

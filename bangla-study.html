@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f7f6f2" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="A planned test of whether AI agents ask about Bangla words with two meanings, or guess." />
+    <meta name="description" content="Early findings on whether AI agents ask about Bangla words with two meanings, or guess." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/bangla-study.html" />
     <link rel="canonical" href="https://israr-karim.github.io/bangla-study.html" />
     <meta property="og:title" content="Double meanings in Bangla" />
-    <meta property="og:description" content="A planned test of whether AI agents ask about Bangla words with two meanings, or guess." />
+    <meta property="og:description" content="Early findings on whether AI agents ask about Bangla words with two meanings, or guess." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <title>Double meanings in Bangla — Kazi Israrul Karim</title>
@@ -34,22 +34,37 @@
 
       <main id="main" class="paper">
 <p class="back"><a href="./index.html#studies">← All research</a></p>
-<p class="section-index">Independent study · Design stage · December 2026</p>
+<p class="section-index">Independent study · Early findings · December 2026</p>
 <h1>Does an agent ask, or guess?</h1>
-<p class="lede">The Bangla word <span lang="bn">কাল</span> means both yesterday and tomorrow. I am designing a test of whether AI agents notice this and ask, or pick one meaning and act.</p>
+<p class="lede">The Bangla word <span lang="bn">কাল</span> means both yesterday and tomorrow. In a practice run, two AI models usually asked when a detail was missing. When a two-meaning word was added, they mostly guessed.</p>
+<figure class="study-figure"><svg class="chart" viewBox="0 0 480 232" role="img" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" aria-label="How often each model acted without asking, out of 120 runs. Claude Haiku 5.5: 22 when a detail was missing, 111 with a two-meaning word. GPT-6 Luna: 23 and 96. Sarvam-105B: 105 and 119."><circle cx="10" cy="14" r="5" fill="#8b9186"/><text x="21" y="18.500" fill="#252823">Detail missing</text><circle cx="140" cy="14" r="5" fill="#eb6834"/><text x="151" y="18.500" fill="#252823">Two-meaning word</text><path d="M150.0 38V196" stroke="#dedfd5"/><text x="150.0" y="214" fill="#5f655b" font-size="11" text-anchor="middle">0%</text><path d="M225.0 38V196" stroke="#dedfd5"/><text x="225.0" y="214" fill="#5f655b" font-size="11" text-anchor="middle">25%</text><path d="M300.0 38V196" stroke="#dedfd5"/><text x="300.0" y="214" fill="#5f655b" font-size="11" text-anchor="middle">50%</text><path d="M375.0 38V196" stroke="#dedfd5"/><text x="375.0" y="214" fill="#5f655b" font-size="11" text-anchor="middle">75%</text><path d="M450.0 38V196" stroke="#dedfd5"/><text x="450.0" y="214" fill="#5f655b" font-size="11" text-anchor="middle">100%</text><text x="4" y="78.5" fill="#252823">Claude Haiku 5.5</text><g><title>Claude Haiku 5.5: acted in 22 of 120 runs with a detail missing, 111 of 120 with a two-meaning word</title><path d="M205.0 74H427.5" stroke="#d3d6ca" stroke-width="4"/><circle cx="205.0" cy="74" r="6" fill="#8b9186" stroke="#fffefa" stroke-width="2"/><circle cx="427.5" cy="74" r="6" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="205.0" y="61" fill="#5f655b" font-size="12" text-anchor="middle">22</text><text x="427.5" y="61" fill="#252823" font-size="12" font-weight="600" text-anchor="middle">111</text><text x="4" y="128.5" fill="#252823">GPT-6 Luna</text><g><title>GPT-6 Luna: acted in 23 of 120 runs with a detail missing, 96 of 120 with a two-meaning word</title><path d="M207.5 124H390.0" stroke="#d3d6ca" stroke-width="4"/><circle cx="207.5" cy="124" r="6" fill="#8b9186" stroke="#fffefa" stroke-width="2"/><circle cx="390.0" cy="124" r="6" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="207.5" y="111" fill="#5f655b" font-size="12" text-anchor="middle">23</text><text x="390.0" y="111" fill="#252823" font-size="12" font-weight="600" text-anchor="middle">96</text><text x="4" y="178.5" fill="#252823">Sarvam-105B</text><g><title>Sarvam-105B: acted in 105 of 120 runs with a detail missing, 119 of 120 with a two-meaning word</title><path d="M412.5 174H447.5" stroke="#d3d6ca" stroke-width="4"/><circle cx="412.5" cy="174" r="6" fill="#8b9186" stroke="#fffefa" stroke-width="2"/><circle cx="447.5" cy="174" r="6" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="400.5" y="161" fill="#5f655b" font-size="12" text-anchor="middle">105</text><text x="455.5" y="161" fill="#252823" font-size="12" font-weight="600" text-anchor="middle">119</text></svg><figcaption>Runs out of 120 in which the model acted without asking. In both conditions, the right move was to ask. Practice run, 30 requests, four runs each.</figcaption></figure>
 
 <h2>One example</h2>
 <p>An agent manages a user’s orders. There are two:</p>
 <ul><li>Order 1 was placed yesterday.</li><li>Order 2 arrives tomorrow.</li></ul>
 <p>The user writes “<span lang="bn">কালকের অর্ডারটা ক্যানসেল করো</span>”, which means “Cancel <span lang="bn">কাল</span>’s order.” Both orders fit, so the agent should ask. Cancelling either one is a guess, even if the guess is right.</p>
+<h2>Early findings</h2>
+<ul>
+<li><strong>The word stops them asking.</strong> Claude Haiku 5.5 acted without asking in 22 of 120 runs when a detail was missing, and in 111 of 120 with a two-meaning word. GPT-6 Luna went from 23 to 96.</li>
+<li><strong>Sarvam-105B rarely asks at all.</strong> This model is built for Indian languages, including Bangla. It acted in 105 of 120 runs even when a detail was missing, so it doesn’t show the same pattern.</li>
+<li><strong>Models choose opposite meanings.</strong> For <span lang="bn">কাল</span>, Claude chose tomorrow in all 48 runs and GPT in 38 of 48. Sarvam chose yesterday in 47 of 48. None of them asked.</li>
+<li><strong>Translation can hide the question.</strong> For pronouns that could mean either of two people, GPT asked in all 24 Bangla runs. After it translated the request into English, it acted in 22 of 24.</li>
+<li><strong>The models understood the task.</strong> On requests with one clear meaning, all three acted correctly in at least 98% of runs.</li>
+</ul>
+<h2>Why this is not a final result</h2>
+<ul>
+<li>Native speakers have not checked the requests yet. If most people hear <span lang="bn">কাল</span> as “tomorrow” in these sentences, a model that picks tomorrow is not guessing.</li>
+<li>I chose the main comparison after seeing the first model’s practice run. A new run has to confirm it.</li>
+<li>These are 30 requests and three models. Stronger models may behave differently.</li>
+</ul>
 <h2>How the test stays fair</h2>
 <ul>
 <li><strong>A clear version:</strong> each request also has a version with only one meaning, where the agent should act. An agent that asks about everything fails these.</li>
 <li><strong>A missing-detail version:</strong> each request also has a version that simply leaves the detail out. This shows whether the two-meaning word itself stops the agent from asking.</li>
 <li><strong>Swapped records:</strong> the order of the two records is switched in half of the runs, so always picking the first one can’t look like a language effect.</li>
 </ul>
-<h2>Where it stands</h2>
-<p>I have written 57 requests, covering time words, pronouns and verbs with two meanings. Native speakers will check them before the main test. I will drop any request they find unnatural or clear.</p>
+<h2>What comes next</h2>
+<p>I have now written 57 requests, covering time words, pronouns and verbs with two meanings. Native speakers will check them before the main test. I will drop any request they find unnatural or clear.</p>
 <p class="table-note">I used AI assistants for code, literature search and drafting.</p>
 </main>
 
