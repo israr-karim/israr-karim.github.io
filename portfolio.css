@@ -1065,7 +1065,7 @@ body .inline-link:hover {text-decoration-color:currentColor}
 @media(max-width:620px){
  [data-page=index] .site-header {display:flex;padding-block:15px;gap:12px}
  [data-page=index] .site-header nav {margin-top:0;flex:1;gap:4px}
- [data-page=index] .site-header .monogram {width:28px;height:28px;font-size:20px}
+ [data-page=index] .site-header .monogram {display:grid;width:28px;height:28px;font-size:20px}
  .paired-runs {font-size:clamp(11px,3.05vw,14px)}
  .paired-runs th,.paired-runs td {padding:9px 1px}
  .paper .paired-runs thead th,.paired-runs tbody th {font-size:clamp(10px,2.65vw,12px)}

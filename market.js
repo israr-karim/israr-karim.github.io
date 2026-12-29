@@ -141,5 +141,7 @@
     curves+='<path d="M0 '+y+'C200 '+(y-40+i*2)+' 245 '+(y+270-i*3)+' 530 '+(y+78)+' S810 '+(y-150+i*.6)+' 980 '+(y-76+i*2)+'" fill="none" stroke="#98afc2" opacity="'+(.12+i*.006)+'" stroke-width="1.2"/>';
   }
   horizon.innerHTML=curves;find('.wallpaper').prepend(horizon);
-  localTime();setInterval(localTime,15000);plot();
+  localTime();plot();
+  find('.computer').hidden=false;
+  setInterval(localTime,15000);
 })();
