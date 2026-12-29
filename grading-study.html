@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="A study of 2,176 graded answers. No uncertainty signal beat a baseline of answer length and question." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://israr-karim.github.io/grading-study.html" />
+    <link rel="canonical" href="https://israr-karim.github.io/grading-study.html" />
+    <meta property="og:title" content="Does an AI grader know which answers are hard?" />
+    <meta property="og:description" content="A study of 2,176 graded answers. No uncertainty signal beat a baseline of answer length and question." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Does an AI grader know which answers are hard? — Kazi Israrul Karim</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./index.html" aria-label="Kazi Israrul Karim, home">
+          <span class="monogram" aria-hidden="true">k.</span>
+          <span>Kazi Israrul Karim</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="./index.html#studies">Research</a>
+          <a href="./index.html#thesis">Thesis</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="main" class="paper">
+<p class="back"><a href="./index.html#studies">← All research</a></p>
+
+<p class="section-index">Independent study · December 2026</p>
+<h1>Does an AI grader know which answers are hard?</h1>
+<p class="lede">Grading systems often send the answers an AI is unsure about to a person. I tested whether that uncertainty finds the answers on which two human graders disagree. It did no better than answer length and question.</p>
+<div class="project-links"><a class="text-link" href="https://github.com/israr-karim/llm-grader-uncertainty" target="_blank" rel="noopener noreferrer">Code, data and plan <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+<figure class="study-figure"><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 468" role="img" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" aria-label="AUROC for predicting human disagreement, with 95% intervals. On short answers, answer length plus question scores about 0.57 for both models and no uncertainty signal is clearly higher. On essays everything is near 0.50, which is chance."><circle cx="10" cy="14" r="5" fill="#2a78d6"/><text x="21" y="18.5" fill="#252823">Qwen3.5-9B</text><circle cx="140" cy="14" r="5" fill="#eb6834"/><text x="151" y="18.5" fill="#252823">Gemma-4-E4B</text><text x="4" y="48" fill="#5f655b" font-size="11" letter-spacing=".8">SHORT ANSWERS (976)</text><rect x="0" y="58" width="480" height="32" fill="#eceee6"/><path d="M182.7 58V222" stroke="#dedfd5"/><path d="M329.7 58V222" stroke="#dedfd5"/><path d="M403.2 58V222" stroke="#dedfd5"/><path d="M256.2 58V222" stroke="#5f655b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="6" y="78.5" fill="#252823" font-weight="600">Length + question</text><g><title>Length + question, Qwen3.5-9B: AUROC 0.575 (95% interval 0.540 to 0.611)</title><path d="M314.8 68.0H419.9" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="366.6" cy="68.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Length + question, Gemma-4-E4B: AUROC 0.574 (95% interval 0.537 to 0.609)</title><path d="M310.6 80.0H416.1" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="365.6" cy="80.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="110.5" fill="#252823">Stated confidence</text><g><title>Stated confidence, Qwen3.5-9B: AUROC 0.550 (95% interval 0.513 to 0.584)</title><path d="M275.9 100.0H379.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="329.4" cy="100.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Stated confidence, Gemma-4-E4B: AUROC 0.584 (95% interval 0.549 to 0.618)</title><path d="M328.5 112.0H429.2" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="380.1" cy="112.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="142.5" fill="#252823">Score entropy</text><g><title>Score entropy, Qwen3.5-9B: AUROC 0.547 (95% interval 0.510 to 0.581)</title><path d="M271.5 132.0H375.9" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="325.4" cy="132.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Score entropy, Gemma-4-E4B: AUROC 0.548 (95% interval 0.512 to 0.583)</title><path d="M273.3 144.0H377.7" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="326.5" cy="144.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="174.5" fill="#252823">Resampled scores</text><g><title>Resampled scores, Qwen3.5-9B: AUROC 0.569 (95% interval 0.533 to 0.604)</title><path d="M304.5 164.0H409.3" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="357.4" cy="164.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Resampled scores, Gemma-4-E4B: AUROC 0.515 (95% interval 0.485 to 0.546)</title><path d="M234.1 176.0H323.3" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="277.9" cy="176.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="206.5" fill="#252823">Reworded prompts</text><g><title>Reworded prompts, Qwen3.5-9B: AUROC 0.494 (95% interval 0.461 to 0.526)</title><path d="M198.7 196.0H293.7" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="247.2" cy="196.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Reworded prompts, Gemma-4-E4B: AUROC 0.525 (95% interval 0.492 to 0.558)</title><path d="M245.2 208.0H342.2" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="293.5" cy="208.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="182.7" y="237" fill="#5f655b" font-size="11" text-anchor="middle">0.45</text><text x="256.2" y="237" fill="#5f655b" font-size="11" text-anchor="middle">0.50</text><text x="329.7" y="237" fill="#5f655b" font-size="11" text-anchor="middle">0.55</text><text x="403.2" y="237" fill="#5f655b" font-size="11" text-anchor="middle">0.60</text><text x="4" y="268" fill="#5f655b" font-size="11" letter-spacing=".8">ESSAYS (1,200)</text><rect x="0" y="278" width="480" height="32" fill="#eceee6"/><path d="M182.7 278V442" stroke="#dedfd5"/><path d="M329.7 278V442" stroke="#dedfd5"/><path d="M403.2 278V442" stroke="#dedfd5"/><path d="M256.2 278V442" stroke="#5f655b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="6" y="298.5" fill="#252823" font-weight="600">Length + question</text><g><title>Length + question, Qwen3.5-9B: AUROC 0.515 (95% interval 0.483 to 0.548)</title><path d="M231.6 288.0H326.4" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="278.2" cy="288.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Length + question, Gemma-4-E4B: AUROC 0.516 (95% interval 0.482 to 0.550)</title><path d="M230.2 300.0H329.9" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="280.4" cy="300.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="330.5" fill="#252823">Stated confidence</text><g><title>Stated confidence, Qwen3.5-9B: AUROC 0.511 (95% interval 0.478 to 0.543)</title><path d="M224.5 320.0H319.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="272.1" cy="320.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Stated confidence, Gemma-4-E4B: AUROC 0.518 (95% interval 0.484 to 0.550)</title><path d="M233.0 332.0H329.6" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="282.2" cy="332.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="362.5" fill="#252823">Score entropy</text><g><title>Score entropy, Qwen3.5-9B: AUROC 0.522 (95% interval 0.489 to 0.554)</title><path d="M239.6 352.0H336.2" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="288.2" cy="352.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Score entropy, Gemma-4-E4B: AUROC 0.503 (95% interval 0.471 to 0.538)</title><path d="M213.4 364.0H312.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="260.8" cy="364.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="394.5" fill="#252823">Resampled scores</text><g><title>Resampled scores, Qwen3.5-9B: AUROC 0.494 (95% interval 0.462 to 0.526)</title><path d="M200.8 384.0H294.6" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="246.9" cy="384.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Resampled scores, Gemma-4-E4B: AUROC 0.509 (95% interval 0.482 to 0.534)</title><path d="M230.1 396.0H306.0" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="268.8" cy="396.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="6" y="426.5" fill="#252823">Reworded prompts</text><g><title>Reworded prompts, Qwen3.5-9B: AUROC 0.518 (95% interval 0.492 to 0.544)</title><path d="M244.1 416.0H321.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="283.3" cy="416.0" r="4.5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><g><title>Reworded prompts, Gemma-4-E4B: AUROC 0.492 (95% interval 0.471 to 0.512)</title><path d="M214.3 428.0H274.1" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="244.2" cy="428.0" r="4.5" fill="#eb6834" stroke="#fffefa" stroke-width="2"/></g><text x="182.7" y="457" fill="#5f655b" font-size="11" text-anchor="middle">0.45</text><text x="256.2" y="457" fill="#5f655b" font-size="11" text-anchor="middle">0.50 (chance)</text><text x="329.7" y="457" fill="#5f655b" font-size="11" text-anchor="middle">0.55</text><text x="403.2" y="457" fill="#5f655b" font-size="11" text-anchor="middle">0.60</text></svg><figcaption>AUROC measures how well a number ranks disagreed answers above agreed ones: 0.50 is chance, 1.00 is perfect. Lines are 95% intervals.</figcaption></figure>
+<h2>What I tested</h2>
+<ul>
+<li><strong>Data:</strong> 976 short answers (ASAP-SAS) and 1,200 essays by English learners (ELLIPSE). Two people scored each one. In half of each sample, their scores differed.</li>
+<li><strong>Graders:</strong> two open-weight models, Qwen3.5-9B and Gemma-4-E4B.</li>
+<li><strong>Four signals:</strong> the confidence the model states, how spread out its score probabilities are, how much its score changes when sampled five times, and how much it changes when the prompt is reworded.</li>
+<li><strong>Baseline:</strong> answer length plus which question it answers. A system gets both for free, so uncertainty is only useful if it does better.</li>
+<li><strong>Rule:</strong> a result counts on a dataset only if it holds for both models.</li>
+</ul>
+<h2>What I found</h2>
+<p class="table-caption">AUROC for predicting human disagreement. Bold: 95% interval above 0.50.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="AUROC for predicting human disagreement. Bold: 95% interval above 0.50."><table><thead><tr><th scope="col">Predictor</th><th scope="col">Short answers, Qwen</th><th scope="col">Short answers, Gemma</th><th scope="col">Essays, Qwen</th><th scope="col">Essays, Gemma</th></tr></thead><tbody><tr><th scope="row">Baseline: length + question</th><td>0.575</td><td>0.574</td><td>0.515</td><td>0.516</td></tr><tr><th scope="row">Stated confidence</th><td><strong>0.550</strong></td><td><strong>0.584</strong></td><td>0.511</td><td>0.518</td></tr><tr><th scope="row">Score entropy</th><td><strong>0.547</strong></td><td><strong>0.548</strong></td><td>0.522</td><td>0.503</td></tr><tr><th scope="row">Resampled scores</th><td><strong>0.569</strong></td><td>0.515</td><td>0.494</td><td>0.509</td></tr><tr><th scope="row">Reworded prompts</th><td>0.494</td><td>0.525</td><td>0.518</td><td>0.492</td></tr><tr><th scope="row">Gain from all four signals*</th><td>+0.021<br>−0.004 to +0.048</td><td>+0.014<br>−0.013 to +0.040</td><td>+0.004<br>−0.025 to +0.034</td><td>−0.001<br>−0.023 to +0.021</td></tr></tbody></table></div>
+<p class="table-note">* Added to a baseline of length, question and the grader’s own score, with 95% intervals.</p>
+<ul>
+<li>On short answers, stated confidence and score entropy were slightly better than chance for both models.</li>
+<li>No signal was significantly better than the baseline in any column.</li>
+<li>On essays, neither the signals nor the baseline did clearly better than chance.</li>
+</ul>
+<h2>Is this about the models or the labels?</h2>
+<p>Partly the labels. Each answer has only two human scores, so I can’t separate a careless score from a truly unclear answer. That limits how well any signal can do, especially on essays.</p>
+<p>It does not hide a large effect. The intervals rule out a gain of more than about 0.05 from adding all four signals.</p>
+<h2>Limits</h2>
+<ul>
+<li>Both graders agree with people less than people agree with each other. A stronger grader may behave differently.</li>
+<li>For the short answers, the graders saw the question and source text but not the official scoring rubrics.</li>
+<li>Most of the short-answer signal comes from two question sets, 128 of the 976 answers. Length works well there too.</li>
+</ul>
+<h2>When I fixed the plan</h2>
+<p>I committed the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/main/docs/analysis_plan_prereg-v1.md" target="_blank" rel="noopener noreferrer">analysis plan <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> on 5 December 2026, before grading the evaluation sample. It was in a private repository and was not posted publicly then, so the date is my own record.</p>
+<h2>Closest earlier work</h2>
+<p><a class="inline-link" href="https://arxiv.org/abs/2508.04105" target="_blank" rel="noopener noreferrer">Iyer et al. (2025) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> found a weak link between GPT-4’s uncertainty and human disagreement, and left the comparison with length for future work. Shao (2026) found that disagreement among a panel of AI graders added nothing beyond length and score level on ELLIPSE essays.</p>
+<p class="table-note">I used an AI assistant to help plan the study, write the code, search for related work and draft the text. I made the study’s decisions and take responsibility for the content.</p>
+
+</main>
+
+      <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </div>
+  </body>
+</html>

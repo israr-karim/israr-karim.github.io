@@ -2,15 +2,17 @@
 
 **Live website:** https://israr-karim.github.io/
 
-A personal portfolio covering enterprise data engineering, applied AI, full-stack systems, independent research, selected projects, and graduate research interests.
+A research portfolio: whether AI systems can tell when they might be wrong, with a reviewed undergraduate thesis and engineering work.
 
 ## Stack
 
-Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtime packages, external font services, JavaScript frameworks, or build steps. Native HTML disclosures provide the additional-projects and coursework sections.
+Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtime packages, external font services, JavaScript frameworks, or build steps.
 
 ## Files
 
-- `index.html` — content, metadata, and illustrations.
+- `index.html` — home page.
+- `grading-study.html` — write-up of the AI grading study.
+- `office-vision.html` — method, results and limits of the vision project.
 - `styles.css` — layout, responsive styles, and accessibility preferences.
 - `favicon.svg` — site icon.
 - `.nojekyll` — publishes the static files directly through GitHub Pages.
@@ -33,6 +35,6 @@ All asset paths are relative. If the domain changes, update the canonical and Op
 
 ## Content and credits
 
-Professional work is described at a high level; company source code and private project implementations are not included. HireBetter credits collaborator MD. Sakib Khan. The transmission-line prototype is identified as an adapted course implementation. Research directions describe future interests, and the thesis links to its university record and accompanying experiment repository.
+Professional work is described at a high level; company source code and private project implementations are not included. HireBetter credits collaborator MD. Sakib Khan. The charts are drawn from saved result files. The thesis section links to its university record and accompanying experiment repository.
 
 The contact section links to GitHub, the LinkedIn profile at `https://www.linkedin.com/in/israrkarim/`, and `mailto:israrkarim08@gmail.com`.

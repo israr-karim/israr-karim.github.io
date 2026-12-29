@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="A CPU recognition system tested on two public lab recordings. It named 26 of 29 staff crossings and missed its 95% target." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://israr-karim.github.io/office-vision.html" />
+    <link rel="canonical" href="https://israr-karim.github.io/office-vision.html" />
+    <meta property="og:title" content="Naming people at a doorway, or leaving them unnamed" />
+    <meta property="og:description" content="A CPU recognition system tested on two public lab recordings. It named 26 of 29 staff crossings and missed its 95% target." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Naming people at a doorway, or leaving them unnamed — Kazi Israrul Karim</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./index.html" aria-label="Kazi Israrul Karim, home">
+          <span class="monogram" aria-hidden="true">k.</span>
+          <span>Kazi Israrul Karim</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="./index.html#studies">Research</a>
+          <a href="./index.html#thesis">Thesis</a>
+          <a href="./index.html#work">Work</a>
+          <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="main" class="paper">
+<p class="back"><a href="./index.html#studies">← All research</a></p>
+
+<p class="section-index">Independent project · Ongoing · December 2026</p>
+<h1>Naming people at a doorway, or leaving them unnamed</h1>
+<p class="lede">Can a system on an ordinary CPU name the people it knows as they cross a doorway, and leave visitors unnamed? Version 19 named 26 of 29 staff crossings. My target was 95%, so it did not pass.</p>
+<figure class="study-figure"><svg class="chart" viewBox="0 0 480 166" role="img" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" aria-label="Staff crossings named correctly. Version 18: 19 of 29, 95% interval 47 to 80 percent. Version 19: 26 of 29, interval 74 to 96 percent. Target: 95 percent."><path d="M118.0 30V128" stroke="#dedfd5"/><text x="118.0" y="146" fill="#5f655b" font-size="11" text-anchor="middle">40%</text><path d="M231.3 30V128" stroke="#dedfd5"/><text x="231.3" y="146" fill="#5f655b" font-size="11" text-anchor="middle">60%</text><path d="M344.7 30V128" stroke="#dedfd5"/><text x="344.7" y="146" fill="#5f655b" font-size="11" text-anchor="middle">80%</text><path d="M458.0 30V128" stroke="#dedfd5"/><text x="458.0" y="146" fill="#5f655b" font-size="11" text-anchor="middle">100%</text><path d="M429.7 30V128" stroke="#5f655b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="429.7" y="20" fill="#5f655b" font-size="11" text-anchor="middle">Target 95%</text><text x="4" y="62.5" fill="#252823">Version 18</text><g><title>Version 18: 19 of 29 staff crossings, 95% interval 47% to 80%</title><path d="M159.4 58H345.2" stroke="#8b9186" stroke-width="2" stroke-linecap="round"/><circle cx="262.6" cy="58" r="5" fill="#8b9186" stroke="#fffefa" stroke-width="2"/></g><text x="262.6" y="46" fill="#252823" font-size="12" text-anchor="middle">19 of 29</text><text x="4" y="106.5" fill="#252823">Version 19</text><g><title>Version 19: 26 of 29 staff crossings, 95% interval 74% to 96%</title><path d="M308.4 102H437.6" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="399.4" cy="102" r="5" fill="#2a78d6" stroke="#fffefa" stroke-width="2"/></g><text x="399.4" y="90" fill="#252823" font-size="12" text-anchor="middle">26 of 29</text></svg><figcaption>Staff crossings named correctly at 720p. Lines are 95% Wilson intervals. They treat crossings as independent, but the same few people cross many times, so the real uncertainty is larger.</figcaption></figure>
+<h2>How it works</h2>
+<ul>
+<li><strong>Find and follow people:</strong> YOLO11n detects people, and OSNet appearance features help follow them between frames.</li>
+<li><strong>Check identity:</strong> SCRFD finds faces and ArcFace compares them with enrolled people. Weak or conflicting matches stay unnamed.</li>
+<li><strong>Recover exits:</strong> people often leave facing away from the camera. If a person was named on entry, clothing and the rest of the visit can name an exit.</li>
+</ul>
+<p>The detection and recognition models are pretrained and are not mine. This project covers how they are combined, when the system refuses to name someone, and how it is tested.</p>
+<h2>The test</h2>
+<p>I used two staged recordings from the <a class="inline-link" href="https://www.tugraz.at/institute/icg/research/team-bischof/learning-recognition-surveillance/downloads/lab6" target="_blank" rel="noopener noreferrer">ICG Lab6 dataset <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> (TU Graz), filmed by four cameras. I froze the method and scoring rules before scoring them and did not tune the thresholds afterwards. An earlier recording from the same room had been used in development.</p>
+<p class="table-caption">Staff crossings named correctly by version 19.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Staff crossings named correctly by version 19."><table><thead><tr><th scope="col">Recording, 720p</th><th scope="col">Entries named</th><th scope="col">Exits named</th><th scope="col">All staff</th></tr></thead><tbody><tr><th scope="row">Musical chairs</th><td>11 of 11</td><td>11 of 13</td><td>22 of 24</td></tr><tr><th scope="row">Pose</th><td>2 of 3</td><td>2 of 2</td><td>4 of 5</td></tr><tr><th scope="row">Both</th><td>13 of 14</td><td>13 of 15</td><td><strong>26 of 29</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>Errors:</strong> the three failures were missed crossings, not wrong names. One extra record also carried a name, which would be an error in a real log.</li>
+<li><strong>Visitors:</strong> all four visitor crossings stayed unnamed. Four is too few to call the system safe.</li>
+<li><strong>Stricter matching:</strong> with tighter time and distance limits, the result fell to 23 of 29.</li>
+</ul>
+<h2>What I expect on a new site</h2>
+<p>A lower score. These recordings share a room with my development data, and people were enrolled from the start of the same recording. An earlier version named only 8 of 27 staff crossings at a site it had not seen. The next test needs a new door, enrolment from an earlier day and larger groups.</p>
+<h2>Purpose and consent</h2>
+<p>This is offline research on public datasets recorded with research participants, who stand in for staff and visitors. No employee data was used and nothing was deployed. These results do not support using the system for attendance, access control or decisions about people.</p>
+<p class="table-note">The code is private while the project is ongoing. Dataset credit: H. Possegger, S. Sternig, T. Mauthner, P. M. Roth and H. Bischof, CVPR 2013. I used AI assistants for code, analysis and documentation.</p>
+
+</main>
+
+      <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </div>
+  </body>
+</html>
