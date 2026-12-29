@@ -2,7 +2,7 @@
 
 **Live website:** https://israr-karim.github.io/
 
-A research portfolio: whether AI systems can tell when they might be wrong, with a reviewed undergraduate thesis and engineering work.
+A research portfolio: whether AI systems can tell when they might be wrong, with an undergraduate thesis and engineering work.
 
 ## Stack
 
