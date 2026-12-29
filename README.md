@@ -15,6 +15,7 @@ Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtim
 - `office-vision.html` — method, results and limits of the vision project.
 - `bangla-study.html` — early findings from the Bangla double-meanings study.
 - `experience.html` — professional experience.
+- `assets/kazi-israrul-karim-cv.pdf` — general CV.
 - `styles.css` — layout, responsive styles, and accessibility preferences.
 - `favicon.svg` — site icon.
 - `.nojekyll` — publishes the static files directly through GitHub Pages.

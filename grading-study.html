@@ -28,6 +28,7 @@
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
           <a href="./experience.html">Experience</a>
+          <a href="./assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -60,6 +61,13 @@
 <h2>Is this about the models or the labels?</h2>
 <p>Partly the labels. Each answer has only two human scores, so I can’t separate a careless score from a truly unclear answer. That limits how well any signal can do, especially on essays.</p>
 <p>It does not hide a large effect. The intervals rule out a gain of more than about 0.05 from adding all four signals.</p>
+<h2>Decisions I made, and why</h2>
+<ul>
+<li><strong>Use answer length and question as the baseline.</strong> A grading system gets both for free. Beating chance alone would not make uncertainty worth using.</li>
+<li><strong>Require both models to agree.</strong> With one model, a result could be a quirk of that model.</li>
+<li><strong>Report all four combinations.</strong> Averaging them could hide that essays and short answers behave differently.</li>
+<li><strong>Call it a conceptual replication.</strong> I asked the same question as Iyer et al., but with different models, data and signals. It does not repeat their experiment.</li>
+</ul>
 <h2>Limits</h2>
 <ul>
 <li>Both graders agree with people less than people agree with each other. A stronger grader may behave differently.</li>

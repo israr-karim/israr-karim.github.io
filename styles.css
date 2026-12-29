@@ -450,6 +450,6 @@ h3 { font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: 
 }
 @media (max-width: 480px) {
   .monogram { display: none; }
-  .site-header { gap: 18px; }
-  nav { gap: 14px; }
+  .site-header { gap: 14px; }
+  nav { gap: 11px; }
 }
