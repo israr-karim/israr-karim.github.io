@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="The read-only server I built for an AI assistant, how I handle annotator disagreement and my work on interviews, staffing and pay at sme.careers." />
+    <meta name="description" content="How I connected an AI assistant to platform data so staff can look up and update records, and my work on interviews, staffing and pay at sme.careers." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/experience.html" />
     <link rel="canonical" href="https://israr-karim.github.io/experience.html" />
     <meta property="og:title" content="My work for SuperAnnotate LLC" />
-    <meta property="og:description" content="The read-only server I built for an AI assistant, how I handle annotator disagreement and my work on interviews, staffing and pay at sme.careers." />
+    <meta property="og:description" content="How I connected an AI assistant to platform data so staff can look up and update records, and my work on interviews, staffing and pay at sme.careers." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=2bc9daf52463" />
+    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
     
     
     
@@ -57,8 +57,8 @@
 <p class="lede">If you’ve ever wondered what happens between starting an interview and hearing the first question, that’s part of my job. I work for SuperAnnotate through Acme AI and I’m one of the main developers of <a class="inline-link" href="https://sme.careers/">sme.careers</a>, where we recruit people for AI projects. I also build pipelines for training data and tools for the people who review it.</p>
 <div class="role"><h2>Software Integration Engineer</h2><p>Acme AI · May 2025 to present</p></div>
 <h3 id="assistant">When two projects have similar names</h3>
-<p>Staff wanted to ask an AI assistant questions about platform data. If the assistant picks the wrong project, every calculation can be correct and the answer can still be wrong.</p>
-<p>I built the read-only server that connects the assistant to the data. Only authorised staff can use it. If a question matches several people or projects, the server returns the options, even if one match looks much stronger.</p>
+<p>Authorised staff can ask the AI assistant to look up or update platform data. A small difference in a project name can mean the assistant updates the wrong record.</p>
+<p>I built the server that connects the assistant to the platform. When a request matches several people or projects, the server returns the options so the assistant can ask for clarification, even if one match looks much stronger.</p>
 <p>For example, suppose we have two projects called River North and River South. If someone asks how many people are on River, the assistant can ask which one they mean.</p>
 <p class="table-note">I used the Model Context Protocol, TypeScript and PostgreSQL. The project names in this example are made up.</p>
 <h3 id="review">When annotators disagree</h3>

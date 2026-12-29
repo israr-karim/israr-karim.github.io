@@ -854,7 +854,8 @@ body .inline-link:hover {color:var(--accent)}
 #field {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
 .hero {position:relative;display:grid;grid-template-columns:1.03fr 1fr;gap:12px;min-height:clamp(560px,49vw,680px);padding-block:clamp(52px,5.3vw,78px) 120px;align-items:center}
 .hero .eyebrow,.section-index,.paper .section-index {font:480 12px/1.55 var(--mono);letter-spacing:.07em;color:var(--muted)}
-.eyebrow span {color:var(--accent)}
+.hero .eyebrow {display:block;text-wrap:balance}
+.hero .eyebrow span {color:var(--accent);margin-inline:.3em}
 .hero h1 {font-family:var(--serif);font-size:clamp(78px,8.7vw,122px);font-weight:440;line-height:.9;letter-spacing:-.062em;margin-top:34px}
 .hero h1 br {display:initial}
 .name-period {color:var(--accent)}
