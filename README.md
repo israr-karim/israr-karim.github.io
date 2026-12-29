@@ -2,11 +2,11 @@
 
 **Live website:** https://israr-karim.github.io/
 
-A research portfolio: whether AI systems can tell when they might be wrong, with an undergraduate thesis and engineering work.
+This portfolio covers research on uncertainty in AI, an undergraduate thesis and engineering work.
 
 ## Stack
 
-Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtime packages, external font services, JavaScript frameworks, or build steps.
+Static HTML, responsive CSS and JavaScript. The site includes local fonts, SVG and canvas graphics, and a 3D keyboard built with Three.js. GitHub Pages serves the files directly.
 
 ## Files
 
@@ -16,7 +16,12 @@ Semantic HTML, responsive CSS, and inline SVG illustrations. There are no runtim
 - `bangla-study.html` — early findings from the Bangla double-meanings study.
 - `experience.html` — professional experience.
 - `assets/kazi-israrul-karim-cv.pdf` — general CV.
-- `styles.css` — layout, responsive styles, and accessibility preferences.
+- `sign-language.html` — thesis experiments and frame selection.
+- `portfolio.css` — shared layout, responsive styles, and accessibility preferences.
+- `evidence/` — sample images, study data, and the stock chart snapshot.
+- `fonts/` — local web fonts and their licences.
+- `studio.js` and `tour.js` — the keyboard and Pixie’s tour.
+- `field.js`, `history.js`, `scatter.js` and `market.js` — page interactions and charts.
 - `favicon.svg` — site icon.
 - `.nojekyll` — publishes the static files directly through GitHub Pages.
 
@@ -32,12 +37,12 @@ Open http://localhost:8000. Stop the server with Ctrl+C. You can also open `inde
 
 ## Edit and publish
 
-Edit `index.html` for content and `styles.css` for layout. Push changes to `main` to update GitHub Pages. The publishing source is `main` with the repository root (`/`) as the source folder.
+Edit the relevant HTML file for content and `portfolio.css` for layout. Push changes to `main` to update GitHub Pages. The publishing source is `main` with the repository root (`/`) as the source folder.
 
-All asset paths are relative. If the domain changes, update the canonical and Open Graph URL tags in `index.html`.
+If the domain changes, update the CV links, canonical URLs and Open Graph tags on each page.
 
 ## Content and credits
 
-Professional work is described at a high level; company source code and private project implementations are not included. HireBetter credits collaborator MD. Sakib Khan. The charts are drawn from saved result files. The thesis section links to its university record and accompanying experiment repository.
+The professional experience page describes the work at a high level. Company code stays private. The charts are drawn from saved result files. The thesis section links to its university record and accompanying experiment repository.
 
 The contact section links to GitHub, the LinkedIn profile at `https://www.linkedin.com/in/israrkarim/`, and `mailto:israrkarim08@gmail.com`.

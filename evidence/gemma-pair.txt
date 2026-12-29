@@ -1,0 +1,16 @@
+Source: https://raw.githubusercontent.com/israr-karim/llm-grader-uncertainty/d19ebe5087a4072142b53cb2747b881e1ab6b046/results/raw/asap_sas__gemma_e4b.jsonl
+Gemma-4-E4B · ASAP-SAS · Set 1 · Five sampled replies for each answer.
+
+Lines 2686–2690
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-59", "kind": "sample", "variant": "base", "i": 0, "reply": "Score: 3\nConfidence: 95", "score": 3, "confidence": 0.95}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-59", "kind": "sample", "variant": "base", "i": 1, "reply": "Score: 3\nConfidence: 95", "score": 3, "confidence": 0.95}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-59", "kind": "sample", "variant": "base", "i": 2, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-59", "kind": "sample", "variant": "base", "i": 3, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-59", "kind": "sample", "variant": "base", "i": 4, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}
+
+Lines 3766–3770
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-1481", "kind": "sample", "variant": "base", "i": 0, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-1481", "kind": "sample", "variant": "base", "i": 1, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-1481", "kind": "sample", "variant": "base", "i": 2, "reply": "Score: 3\nConfidence: 95", "score": 3, "confidence": 0.95}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-1481", "kind": "sample", "variant": "base", "i": 3, "reply": "Score: 3\nConfidence: 95", "score": 3, "confidence": 0.95}
+{"model": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c", "dataset": "asap_sas", "dtype": "float16", "item_id": "sas-1481", "kind": "sample", "variant": "base", "i": 4, "reply": "Score: 3\nConfidence: 100", "score": 3, "confidence": 1.0}

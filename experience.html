@@ -4,19 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Kazi Israrul Karim at ACME AI, working for SuperAnnotate LLC: sme.careers, AI interviews, AI training data and data access for AI assistants." />
+    <meta name="description" content="The read-only server I built for an AI assistant, how I handle annotator disagreement and my work on interviews, staffing and pay at sme.careers." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/experience.html" />
     <link rel="canonical" href="https://israr-karim.github.io/experience.html" />
-    <meta property="og:title" content="Professional experience" />
-    <meta property="og:description" content="Kazi Israrul Karim at ACME AI, working for SuperAnnotate LLC: sme.careers, AI interviews, AI training data and data access for AI assistants." />
+    <meta property="og:title" content="My work for SuperAnnotate LLC" />
+    <meta property="og:description" content="The read-only server I built for an AI assistant, how I handle annotator disagreement and my work on interviews, staffing and pay at sme.careers." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./styles.css" />
-    <title>Professional experience — Kazi Israrul Karim</title>
+    <link rel="stylesheet" href="./portfolio.css" />
+    
+    
+    
+    <script defer src="./studio.js"></script>
+    
+    <script defer src="./tour.js"></script>
+    <title>My work for SuperAnnotate LLC · Kazi Israrul Karim</title>
   </head>
-  <body>
+  <body data-page="experience">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
@@ -27,65 +33,53 @@
         <nav aria-label="Main navigation">
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
-          <a href="./experience.html">Experience</a>
-          <a href="./assets/kazi-israrul-karim-cv.pdf">CV</a>
+          <a aria-current="page" href="./experience.html">Experience</a>
+          <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
-
       <main id="main" class="paper">
 <p class="back"><a href="./index.html">← Home</a></p>
-<p class="section-index">ACME AI, working for SuperAnnotate LLC · February 2025 to present</p>
-<h1>Professional experience</h1>
-<p class="lede">I build the systems behind an expert-recruiting platform and the data pipelines behind AI training. ACME AI employs me, and I work for SuperAnnotate LLC.</p>
-<dl class="stats"><div><dt>registered candidates on sme.careers</dt><dd>500,000+</dd></div><div><dt>AI interviews completed</dt><dd>370,000+</dd></div><div><dt>AI-data workflows I rebuilt</dt><dd>About 40</dd></div></dl>
-<div class="role"><h2>Software Integration Engineer</h2><p>ACME AI, working for SuperAnnotate LLC · May 2025 to present</p></div>
-<h3>sme.careers</h3>
-<p>I am one of the main developers of <a class="inline-link" href="https://sme.careers/" target="_blank" rel="noopener noreferrer">sme.careers<span class="sr-only"> (opens in a new tab)</span></a>. The platform recruits subject experts, interviews them, places them on projects and pays them. It has more than 500,000 registered candidates.</p>
-<ul>
-<li><strong>Recruitment and staffing:</strong> built features for applications, onboarding, staffing requests and project membership.</li>
-<li><strong>Earnings and finance:</strong> built pay rates, earnings and finance tools, with permissions and a history of changes.</li>
-<li><strong>Data collection and review:</strong> built collection projects, file intake, quality checklists and reviewer tools.</li>
-</ul>
-<p class="table-note">TypeScript, Node.js, PostgreSQL, Prisma, React, Next.js</p>
-<h3>AI interviews</h3>
-<p>I develop the platform’s AI interviewer. It holds a live voice interview, asks questions specific to the job, and scores the answers. More than 370,000 interviews have been completed.</p>
-<ul>
-<li>Connected voice agents, backend services and interview state to the wider hiring process.</li>
-<li>Built tools that use language models to score answers and support applicant screening.</li>
-<li>Built CV processing that turns CVs into structured data.</li>
-</ul>
-<p class="table-note">LiveKit, Python, language model APIs, OpenAI Batch API</p>
-<h3>AI training data</h3>
-<p>Training data is often labelled by several people, and they don’t always agree. Picking one answer hides the disagreement.</p>
-<ul>
-<li>Built review workflows that compare annotators’ answers and send disagreements to a reviewer.</li>
-<li>Rebuilt about 40 automated workflows to reduce database load and support a new software version.</li>
-<li>Built pipelines for human-feedback and speech data, and automated bounding-box annotation.</li>
-</ul>
-<p class="table-note">Python, SQL, ETL, RLHF data</p>
-<h3>An assistant that asks which one you mean</h3>
-<p>Staff wanted to ask an AI assistant questions about platform data. If it picks the wrong person or project, it gives a confident wrong number.</p>
-<p>I built the read-only server that connects the assistant to that data, for authorised staff only. When a question matches several records, it returns the options so the assistant can ask, even if one match looks much stronger.</p>
-<p class="table-note">Model Context Protocol, TypeScript, PostgreSQL</p>
-<h3>Cloud and integrations</h3>
-<ul>
-<li>Built and maintained AWS services for queued processing, storage and deployment.</li>
-<li>Connected payroll, time tracking, messaging and analytics services to the platform.</li>
-<li>Built dashboards and automated reports on quality, delivery and payments.</li>
-</ul>
-<p class="table-note">AWS, SQS, Terraform</p>
-<div class="role"><h2>Quality Assurance Associate, AI/ML Data</h2><p>ACME AI, working for SuperAnnotate LLC · February to May 2025</p></div>
-<ul>
-<li>Managed day-to-day quality work on five client projects.</li>
-<li>Guided annotation teams with feedback on their work.</li>
-<li>Evaluated language model outputs and image, video, text and code data.</li>
-</ul>
-<div class="role"><h2>Student Tutor</h2><p>BRAC University · four semesters</p></div>
-<p>Tutored data structures, algorithms and circuits.</p>
-<p class="table-note">Company code is private. Platform figures are totals for the whole platform, as of December 2026.</p>
-</main>
-
+<div class="paper-start"><div><p class="section-index">Professional experience · Dhaka, Bangladesh</p>
+<h1>My work for SuperAnnotate LLC</h1></div><div class="orbit">
+<canvas id="keys" aria-hidden="true"></canvas>
+<div class="key-links" role="group" aria-label="Keyboard shortcuts to my work">
+<a href="./grading-study.html" aria-label="AI grading">Grading</a>
+<a href="./office-vision.html" aria-label="Naming people at a doorway">Vision</a>
+<a href="./bangla-study.html" aria-label="Double meanings in Bangla">Bangla</a>
+<a href="./sign-language.html" aria-label="Sign language thesis">Thesis</a>
+<a href="./index.html" aria-label="Home">Home</a>
+<a href="./index.html#contact" aria-label="Let’s connect">Contact</a>
+</div>
+<div class="model-actions"><span id="keys-hint" aria-hidden="true">Press a key to explore</span>
+<button id="motion" type="button" hidden>Pause motion</button></div>
+</div></div>
+<p class="lede">If you’ve ever wondered what happens between starting an interview and hearing the first question, that’s part of my job. I work for SuperAnnotate through Acme AI and I’m one of the main developers of <a class="inline-link" href="https://sme.careers/">sme.careers</a>, where we recruit people for AI projects. I also build pipelines for training data and tools for the people who review it.</p>
+<div class="role"><h2>Software Integration Engineer</h2><p>Acme AI · May 2025 to present</p></div>
+<h3 id="assistant">When two projects have similar names</h3>
+<p>Staff wanted to ask an AI assistant questions about platform data. If the assistant picks the wrong project, every calculation can be correct and the answer can still be wrong.</p>
+<p>I built the read-only server that connects the assistant to the data. Only authorised staff can use it. If a question matches several people or projects, the server returns the options, even if one match looks much stronger.</p>
+<p>For example, suppose we have two projects called River North and River South. If someone asks how many people are on River, the assistant can ask which one they mean.</p>
+<p class="table-note">I used the Model Context Protocol, TypeScript and PostgreSQL. The project names in this example are made up.</p>
+<h3 id="review">When annotators disagree</h3>
+<p>Sometimes several people label the same item. If I keep just one answer, the person reviewing the data can’t see where the others disagreed. I built workflows that compare the answers and send disagreements to a reviewer.</p>
+<p>I rebuilt about 40 automated workflows to support a new software version and reduce the load on the database. I also built pipelines for speech and human feedback data and automated bounding-box annotation.</p>
+<p class="table-note">I used Python and SQL for the data work.</p>
+<h3 id="interviews">Live interviews</h3>
+<p>The interviewer asks questions specific to the job and scores the answers. I connected the voice agents to the backend services that keep track of the interview and the rest of the application.</p>
+<p>I built tools that use language models to score answers and help screen applicants. I also built a tool that turns CVs into structured data.</p>
+<p class="table-note">LiveKit, Python and the OpenAI Batch API</p>
+<h3 id="platform">Staffing and pay</h3>
+<p>I built features for applications, onboarding and staffing projects. On the finance side, I worked on pay rates and earnings, including who can make changes and how we keep a history of them.</p>
+<p>I connected payroll and time tracking services to the platform and maintained AWS services for queued jobs, storage and deployment.
+</p>
+<h3>Platform totals</h3>
+<p>By December 2026, more than 500,000 candidates had registered on sme.careers and more than 370,000 AI interviews had been completed. Those are totals for the whole platform. The company code is private.</p>
+<div class="role"><h2>Quality Assurance Associate, AI/ML Data</h2><p>Acme AI, working for SuperAnnotate LLC · February to May 2025</p></div>
+<p>I managed day-to-day quality checks on five client projects, gave feedback to annotation teams and evaluated language model outputs. The work covered text, code, images and video.</p>
+<div class="role"><h2>Student Tutor</h2><p>BRAC University · Four semesters</p></div>
+<p>I taught tutorials and labs in data structures, algorithms and circuits.</p>
+      </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#main">Back to top <span aria-hidden="true">↑</span></a></footer>
     </div>
   </body>
