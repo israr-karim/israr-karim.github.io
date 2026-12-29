@@ -427,3 +427,29 @@ h3 { font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: 
   .card-figure { padding: 20px 16px 14px; }
   .paper { padding-block: 26px 50px; }
 }
+
+/* experience */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 40px; margin: 0 0 30px; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats dd { margin: 0; font-family: var(--serif); font-size: 42px; line-height: 1.15; letter-spacing: -1.2px; color: var(--accent); }
+.stats dt { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.paper .stats { margin-top: 34px; padding-block: 24px; border-block: 1px solid var(--line); }
+.paper .stats dd { font-size: 34px; }
+.paper h3 { margin-top: 34px; font-size: 24px; }
+.role { margin-top: 52px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.paper .role h2 { margin-top: 0; }
+.role p { margin-top: 6px; font-size: 13px; color: var(--muted); }
+#studies .project-card-copy > p:not(.project-note) { font-size: 14px; line-height: 1.75; }
+#studies .project-card-copy > .project-note { margin-top: auto; padding-top: 18px; margin-bottom: 12px; font-size: 11px; }
+#studies .project-card-copy > .text-link { margin-top: 0; }
+#sme-careers .platform-copy > p:not(.project-kind) { font-size: 14px; line-height: 1.8; }
+#sme-careers .contribution-list { font-size: 13px; }
+@media (max-width: 700px) {
+  .stats { grid-template-columns: 1fr; gap: 16px; }
+  .stats dd, .paper .stats dd { font-size: 34px; }
+}
+@media (max-width: 480px) {
+  .monogram { display: none; }
+  .site-header { gap: 18px; }
+  nav { gap: 14px; }
+}
