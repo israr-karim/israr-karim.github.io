@@ -453,3 +453,5 @@ h3 { font-family: var(--serif); font-size: 29px; font-weight: 400; line-height: 
   .site-header { gap: 14px; }
   nav { gap: 11px; }
 }
+.section-context.employer { white-space: normal; text-align: right; }
+@media (max-width: 480px) { .section-context.employer { max-width: 130px; } }
