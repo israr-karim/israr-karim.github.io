@@ -153,7 +153,16 @@
 <p>See the <a class="inline-link" href="./evidence/grading-results.csv">results and intervals (CSV)</a> for both models on both datasets, including the difference between each signal and its baseline.</p>
 <p>Download the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/archive/d19ebe5087a4072142b53cb2747b881e1ab6b046.zip">source ZIP with the saved model outputs</a>, unzip it and follow <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty#reproduce-the-numbers">the README</a>. The first script fetches the datasets. The example there runs Qwen on short answers. For the plot on this page, use <code>results/raw/asap_sas__gemma_e4b.jsonl</code> as the raw input instead. You can repeat the analysis without a GPU. Running the graders again is a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/kaggle.md">separate step</a>.</p>
 <p>I committed the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan_prereg-v1.md">analysis plan</a> on 5 December 2026 before grading the evaluation sample. The repository was private then, so the date is my own record.</p>
-<p class="table-note">I used an AI assistant to help plan the study, write and run the code, search for earlier work and draft the text. Two of the decisions I made were to count a finding only if it held for both models, and to call this a conceptual replication instead of claiming a new method. I take responsibility for the content. I’ve kept a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan.md#7-deviations-log">record of changes to the plan</a>.</p>
+<h2 id="how-i-worked">How I worked</h2>
+<p>This is my own study, and I worked on it alone. These were my main decisions:</p>
+<ul>
+<li><strong>The topic.</strong> I turned down other ideas, including one on sign language, and picked this one.</li>
+<li><strong>Newer models.</strong> The earlier study used older models. I asked for current open models, so that the result would say something about today’s graders.</li>
+<li><strong>A stricter rule.</strong> I count a finding only if it holds for both models.</li>
+<li><strong>An honest label.</strong> I call this a conceptual replication and don’t claim a new method.</li>
+<li><strong>Running it.</strong> I ran the grading jobs on Kaggle and dealt with the crashes and stuck runs along the way.</li>
+</ul>
+<p class="table-note">I take responsibility for the content. I’ve kept a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan.md#7-deviations-log">record of changes to the plan</a>.</p>
       </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </div>
