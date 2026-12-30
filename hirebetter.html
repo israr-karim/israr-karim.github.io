@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <meta name="robots" content="index, follow" />
+    <meta name="description" content="HireBetter checks recorded interviews and shows a human reviewer where to look. How it combines weak signals, when it holds back and what it can’t prove." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://israr-karim.github.io/hirebetter.html" />
+    <link rel="canonical" href="https://israr-karim.github.io/hirebetter.html" />
+    <meta property="og:title" content="HireBetter: helping a reviewer know where to look" />
+    <meta property="og:description" content="HireBetter checks recorded interviews and shows a human reviewer where to look. How it combines weak signals, when it holds back and what it can’t prove." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./portfolio.css?v=bd2519792702" />
+    
+    
+    
+    <script defer src="./studio.js"></script>
+    
+    <script defer src="./tour.js"></script>
+    <script defer src="./evidence.js"></script>
+    <title>HireBetter: helping a reviewer know where to look · Kazi Israrul Karim</title>
+  </head>
+  <body id="top" data-page="hirebetter">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="./index.html" aria-label="Kazi Israrul Karim, home">
+          <span class="monogram" aria-hidden="true">k.</span>
+          <span>Kazi Israrul Karim</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="./index.html#studies">Research</a>
+          <a href="./index.html#thesis">Thesis</a>
+          <a href="./education.html">Education</a>
+          <a href="./experience.html">Experience</a>
+          <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
+          <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <main id="main" class="paper">
+<p class="back"><a href="./index.html#hirebetter">← Home</a></p>
+<div class="paper-start"><div><p class="section-index">Side project · Two people · June to July 2026</p>
+<h1>HireBetter</h1></div><div class="orbit">
+<canvas id="keys" aria-hidden="true"></canvas>
+<div class="key-links" role="group" aria-label="Keyboard shortcuts to my work">
+<a href="./grading-study.html" aria-label="AI grading">Grading</a>
+<a href="./office-vision.html" aria-label="Naming people at a doorway">Vision</a>
+<a href="./bangla-study.html" aria-label="Double meanings in Bangla">Bangla</a>
+<a href="./sign-language.html" aria-label="Sign language thesis">Thesis</a>
+<a href="./experience.html" aria-label="Professional experience">Work</a>
+<a href="./index.html#contact" aria-label="Let’s connect">Contact</a>
+</div>
+<div class="model-actions"><span id="keys-hint" aria-hidden="true">Press a key to explore</span>
+<button id="motion" type="button" hidden>Pause motion</button></div>
+</div></div>
+<p class="lede">Someone looks away before answering an interview question. Are they reading from a second screen, or just thinking? One glance can’t tell you. HireBetter gathers several kinds of evidence from a recorded interview and shows a human reviewer where to look.</p>
+<div class="project-links"><a class="text-link" href="#try">Try the scoring <span aria-hidden="true">→</span></a><a class="text-link" href="#limits">Limits <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/israr-karim/hire-better-public">Source code <span aria-hidden="true">↗</span></a></div>
+<p class="limits"><strong>Built to support a person.</strong> A wrong flag can cost someone a job. A result from this tool isn’t proof of cheating, and it should never reject anyone by itself.</p>
+<h2>My part</h2>
+<p>I built HireBetter with <a class="inline-link" href="https://github.com/LetsTrie">MD. Sakib Khan</a>. I built most of the analysis side: pulling signals out of the video and sound, combining them into a judgement and writing the report.</p>
+<h2 id="method">How it works</h2>
+<ol class="flow" aria-label="From a recording to a report">
+<li><strong>Recording</strong><span>A video goes into a queue and a worker picks it up.</span></li>
+<li><strong>Signals</strong><span>Separate models check faces, gaze, voices, typing and answers.</span></li>
+<li><strong>Evidence</strong><span>The signals are added up, with limits on each kind.</span></li>
+<li><strong>Report</strong><span>A reviewer sees the moment and the reason for each flag.</span></li>
+</ol>
+<div class="table-wrap" tabindex="0" role="region" aria-label="What each part of the analysis looks for">
+<table class="words"><caption class="sr-only">What each part of the analysis looks for</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">What it looks for</th><th scope="col">Built with</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/identity.py">Faces</a></th><td>A different person taking the seat, or an extra person</td><td>SCRFD, ArcFace, MediaPipe</td></tr>
+<tr><th scope="row"><a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/gaze.py">Gaze</a></th><td>Looking off-screen in step with the questions</td><td>L2CS-Net, 6DRepNet</td></tr>
+<tr><th scope="row"><a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/diarization.py">Voices</a></th><td>A third voice while the candidate should be answering</td><td>WhisperX, pyannote</td></tr>
+<tr><th scope="row"><a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/typing_detection.py">Typing</a></th><td>Keyboard sounds during the interview</td><td>Audio Spectrogram Transformer</td></tr>
+<tr><th scope="row"><a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/qa_scoring.py">Answers</a></th><td>A sudden change in quality between answers</td><td>A language model that must quote its evidence</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">The models were trained by other people. Our work was in connecting them, turning their output into evidence and deciding what that evidence allows.</p>
+<h2 id="try">How much evidence is enough?</h2>
+<p>Turn the signals on and off. This uses the same weights and rules as <a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/ecs_task.py#L254">the code</a>, with each signal set at 80% confidence.</p>
+<section class="exhibit" aria-label="Evidence example">
+<div class="exhibit-head"><span class="micro">Invented example · No real interview</span></div>
+<div id="signals" role="group" aria-label="Signals" hidden>
+<button type="button" aria-pressed="false" data-weight="0.4"><strong>Slow to answer</strong><small>Weak on its own</small></button>
+<button type="button" aria-pressed="false" data-weight="1.1"><strong>Looking away a lot</strong><small>Weak on its own</small></button>
+<button type="button" aria-pressed="false" data-weight="2.6" data-person><strong>Typing heard</strong><small>Always goes to a person</small></button>
+<button type="button" aria-pressed="false" data-weight="4" data-person><strong>Another voice</strong><small>Always goes to a person</small></button>
+<button type="button" aria-pressed="false" data-weight="4" data-person><strong>A different face</strong><small>Always goes to a person</small></button>
+<button type="button" aria-pressed="false" data-minus="1.2"><strong>Specific, personal answers</strong><small>Counts in their favour</small></button>
+</div>
+<div id="risk" role="status" aria-live="polite" hidden>
+<p class="risk-line"><strong id="risk-word">Clear</strong><span id="risk-number">4%</span></p>
+<div class="risk-bar" aria-hidden="true"><i id="risk-fill"></i><b style="left:15%"></b><b style="left:60%"></b></div>
+<div class="risk-scale" aria-hidden="true"><span>Clear</span><span>Review</span><span>Flag</span></div>
+<p id="risk-note"></p>
+</div>
+<div class="table-wrap">
+<table class="words"><caption class="sr-only">Four worked examples</caption>
+<thead><tr><th scope="col">What the system saw</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Slow to answer and looking away a lot</th><td>12%</td><td>Clear</td></tr>
+<tr><th scope="row">Typing</th><td>25%</td><td>Review</td></tr>
+<tr><th scope="row">Another voice</th><td>51%</td><td>Review</td></tr>
+<tr><th scope="row">Another voice and typing</th><td>89%</td><td>Flag</td></tr>
+</tbody>
+</table>
+</div>
+<p class="credit">I ran all 64 combinations of these six signals through the Python code, and this example gives the same result for every one.</p>
+</section>
+<h2>The choices behind it</h2>
+<ul>
+<li><strong>Repeats don’t pile up.</strong> Looking away 50 times is still one kind of evidence. Each kind has a ceiling, so a pile of weak signs can’t turn into a flag.</li>
+<li><strong>A glance doesn’t count.</strong> The reviewer can see short glances in the report, but only looking away for much of the interview affects the score.</li>
+<li><strong>Different kinds add up.</strong> Typing and a second voice together mean more than either one alone.</li>
+<li><strong>The middle is allowed.</strong> If the evidence is unclear, the result is “Review” and a person decides.</li>
+<li><strong>Good evidence counts too.</strong> Specific, personal answers lower the score.</li>
+<li><strong>Missing data widens the middle.</strong> If the video is poor or part of the analysis is missing, it takes more to clear someone and more to flag them.</li>
+<li><strong>A broken part stops the job.</strong> If transcription fails, the system doesn’t quietly report that it heard nothing wrong.</li>
+</ul>
+<p>There’s also a <a class="inline-link" href="https://github.com/israr-karim/hire-better-public/blob/main/workers/analyzer/judge.py">language-model judge</a> that reads the same evidence and explains its view. It’s told to dismiss innocent causes such as a badly placed camera, network lag or a pause to think, and never to treat simple or non-native English as a sign of AI.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The weights were set by hand. The percentages rank evidence, and they aren’t measured probabilities of cheating.</li>
+<li>I’m not reporting an accuracy figure. That needs a larger labelled set of recordings, collected with consent.</li>
+<li>Face and gaze models work less well for some people. Skin tone, lighting, camera quality, disability and eye-contact habits can all change the result.</li>
+<li>The cloud setup in the repository switches the language-model judge to a yes-or-no mode without “Review”. That goes against the idea of leaving unclear cases to a person, so that setting isn’t suitable for real candidates.</li>
+<li>It compares faces, which is sensitive personal data. Real use would need consent and a legal check first.</li>
+</ul>
+<h2>What you can check</h2>
+<p>The <a class="inline-link" href="https://github.com/israr-karim/hire-better-public">repository</a> has the analysis worker, the API, the web app and the AWS setup. The 272 tests for the analysis logic pass, and they run without a GPU, any model files or any recordings. No interview video or candidate data is included.</p>
+<p>This project asks the same question as my research: <a class="inline-link" href="./index.html#studies">when should a system ask for help?</a></p>
+      </main>
+      <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+    </div>
+  </body>
+</html>

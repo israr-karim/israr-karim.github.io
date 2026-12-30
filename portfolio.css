@@ -473,7 +473,7 @@ nav a, .wordmark, .button, .text-link { line-height: 1.4; }
 #work .flow-node strong { font-size: 13px; }
 #work .platform-flow { padding-block: 18px; }
 #work .visual-topline, .visual-footnote { font-size: 10px; color: #516450; }
-#thesis .featured-copy > p:not(.project-kind) { font-size: 14px; line-height: 1.75; max-width: 430px; }
+:is(#thesis,#hirebetter) .featured-copy > p:not(.project-kind) { font-size: 14px; line-height: 1.75; max-width: 430px; }
 .contact-section { margin-top: 64px; }
 .contact-description { max-width: 450px; }
 .paper h1, .paper h2, .paper h3 { text-wrap: balance; }
@@ -881,7 +881,7 @@ body .inline-link:hover {color:var(--accent)}
 .opening:not(.has-field) .project-mark {display:none}
 #studies .project-card-copy {padding:21px 0 0;border-top:1px solid var(--line)}
 #studies .project-card-copy h3,.work-lines h3 {font:475 var(--sub)/1.11 var(--serif);letter-spacing:-.024em;max-width:290px}
-#studies .project-card-copy > p,.work-lines article p,.contact-section p.contact-description,#thesis .featured-copy > p {color:var(--muted);font:430 var(--body)/1.64 var(--sans);margin-top:14px;max-width:56ch}
+#studies .project-card-copy > p,.work-lines article p,.contact-section p.contact-description,:is(#thesis,#hirebetter) .featured-copy > p {color:var(--muted);font:430 var(--body)/1.64 var(--sans);margin-top:14px;max-width:56ch}
 #studies .project-card-copy .project-note {margin-top:auto;font:460 var(--caption)/1.45 var(--sans);color:var(--muted);padding:19px 0 4px}
 #studies .project-card-copy > a {margin-top:0;color:var(--accent)}
 #studies .project-card .text-link:before {content:"";position:absolute;inset:0}
@@ -892,10 +892,10 @@ body .inline-link:hover {color:var(--accent)}
 .work-lines {padding-top:12px}
 .work-lines article p {margin:0 0 10px}
 .work-lines article>a {margin-top:auto;align-self:start}
-#thesis .featured-project {border:0;background:none;gap:8%;grid-template-columns:1.1fr .9fr;align-items:center;overflow:visible}
-#thesis .featured-copy {padding:0}
-#thesis .featured-copy>p:first-child {margin-top:0}
-#thesis .featured-copy .project-links {margin-top:15px}
+:is(#thesis,#hirebetter) .featured-project {border:0;background:none;gap:8%;grid-template-columns:1.1fr .9fr;align-items:center;overflow:visible}
+:is(#thesis,#hirebetter) .featured-copy {padding:0}
+:is(#thesis,#hirebetter) .featured-copy>p:first-child {margin-top:0}
+:is(#thesis,#hirebetter) .featured-copy .project-links {margin-top:15px}
 .thesis-pull {margin:0;padding:4px 0 4px 32px;border-left:2px solid var(--accent);max-width:450px}
 .thesis-pull p {font:420 clamp(26px,2.6vw,36px)/1.14 var(--serif);letter-spacing:-.036em}
 .thesis-pull .text-link {margin-top:12px}
@@ -970,7 +970,7 @@ body .inline-link:hover {color:var(--accent)}
  .work-lines {padding:0;gap:26px}
  .work-lines article p {margin:8px 0}
  .work-lines .text-link {margin-top:2px}
- #thesis .featured-project,.contact-section {grid-template-columns:1fr;gap:24px}
+ :is(#thesis,#hirebetter) .featured-project,.contact-section {grid-template-columns:1fr;gap:24px}
  .thesis-pull {padding:5px 0 0 18px}
  .contact-section {padding-bottom:35px}
  .market-desk {width:100%;justify-self:center}
@@ -1500,3 +1500,27 @@ body:has(.market-expanded[open]){overflow:hidden}
 @media(max-width:700px) {
  .taught {grid-template-columns:1fr;gap:28px}
 }
+/* HireBetter */
+#signals {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+#signals button {text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:var(--surface);line-height:1.4}
+#signals button:hover {border-color:var(--accent)}
+#signals strong {display:block;font-size:15px;font-weight:550}
+#signals small {display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+#signals [aria-pressed=true] {background:var(--ink);border-color:var(--ink);color:#fff}
+#signals [aria-pressed=true] small {color:#d5d8dd}
+#risk {margin-top:22px;min-height:132px}
+.paper .exhibit .risk-line {display:flex;justify-content:space-between;align-items:baseline;margin:0;color:var(--ink)}
+.risk-line strong {font:470 27px/1.1 var(--serif)}
+.risk-line span {font:500 17px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+.risk-bar {position:relative;height:14px;margin-top:11px;background:#e8eaed;border-radius:2px}
+.risk-bar i {display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .2s}
+.risk-bar b {position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.risk-scale {display:grid;grid-template-columns:15% 45% 40%;margin-top:6px;font-size:13px;color:var(--muted)}
+.risk-scale span + span {padding-left:7px}
+.table-wrap .words td {text-align:left;white-space:normal}
+.table-wrap .words th {text-align:left}
+@media(max-width:700px) {
+ #signals {grid-template-columns:1fr 1fr}
+ #signals button {padding:10px 11px}
+}
+@media(prefers-reduced-motion:reduce) {.risk-bar i {transition:none}}

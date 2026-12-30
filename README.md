@@ -14,6 +14,7 @@ Static HTML, responsive CSS and JavaScript. The site includes local fonts, SVG a
 - `grading-study.html` — write-up of the AI grading study.
 - `office-vision.html` — method, results and limits of the vision project.
 - `bangla-study.html` — early findings from the Bangla double-meanings study.
+- `hirebetter.html` and `evidence.js` — the HireBetter side project and its scoring example.
 - `experience.html` — professional experience.
 - `education.html` — degree, tutoring and how it led to AI.
 - `assets/kazi-israrul-karim-cv.pdf` — general CV.
