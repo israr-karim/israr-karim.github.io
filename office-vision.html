@@ -6,12 +6,12 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="How I combined four camera views and tested when to leave a name blank. The system named 26 of 29 staff crossings correctly at 720p." />
+    <meta name="description" content="How I combined four camera views and tested when to leave a name blank. Correct names rose from 19 to 26 of 29 staff crossings at 720p." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/office-vision.html" />
     <link rel="canonical" href="https://israr-karim.github.io/office-vision.html" />
     <meta property="og:title" content="Naming people at a doorway" />
-    <meta property="og:description" content="How I combined four camera views and tested when to leave a name blank. The system named 26 of 29 staff crossings correctly at 720p." />
+    <meta property="og:description" content="How I combined four camera views and tested when to leave a name blank. Correct names rose from 19 to 26 of 29 staff crossings at 720p." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./portfolio.css?v=bd2519792702" />
     
@@ -63,7 +63,7 @@
 <ul>
 <li><strong>The problem.</strong> I wanted a door log for an office that shows who came in, who left and when.</li>
 <li><strong>The rule for visitors.</strong> If four people walk in and one is a visitor, the system should find all four, name three and leave one unknown. A high staff score didn’t count if visitors got names.</li>
-<li><strong>The limits I set.</strong> It had to run on my laptop’s CPU, and the target was 95%.</li>
+<li><strong>The limit I set.</strong> It had to run on my laptop’s CPU.</li>
 <li><strong>What to work on next.</strong> I read each version’s results and chose the next problem, such as groups arriving together, people leaving and people hidden behind others.</li>
 <li><strong>Two builds, one system.</strong> I had two versions built separately, compared their results and combined the better parts in version 16.</li>
 <li><strong>Doubting good scores.</strong> I thought the early samples were too small and that the rules might be overfitted, so I asked for tests on larger and unseen recordings.</li>
@@ -78,18 +78,42 @@
 <li><strong>Name or blank</strong><span>Weak or conflicting evidence leaves the crossing unnamed.</span></li>
 </ol>
 <p>The cameras are calibrated, so each detection becomes a point on a shared floor plan. Ten times a second, points from different cameras within 75 cm of each other count as the same person, if at least two cameras agree. The system then links those points over time into one path. The <a class="inline-link" href="https://github.com/israr-karim/doorway-recognition/blob/main/doorway/floor.py">code for this step</a> is public.</p>
-<h2 id="results">Result</h2>
-<p>I tested version 19 on two new lab recordings. The target was 95% for entries and for exits. It missed both.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="Staff crossings named correctly by version 19">
-<table><caption class="sr-only">Staff crossings named correctly by version 19</caption>
-<thead><tr><th scope="col">Version 19</th><th scope="col">Entries</th><th scope="col">Exits</th><th scope="col">All staff</th></tr></thead>
+<h2 id="image-quality">What picture quality changes</h2>
+<p>In version 8 I ran the same office routes at different sizes and with half of the head covered.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Correct route observations by picture size">
+<table><caption class="sr-only">Correct route observations by picture size</caption>
+<thead><tr><th scope="col">Video</th><th scope="col">Correct</th><th scope="col">Half the head covered</th></tr></thead>
 <tbody>
-<tr><th scope="row">720p</th><td>13 of 14</td><td>13 of 15</td><td>26 of 29</td></tr>
-<tr><th scope="row">480p</th><td>13 of 14</td><td>12 of 15</td><td>25 of 29</td></tr>
+<tr><th scope="row">480p</th><td>69.0%</td><td>20.5%</td></tr>
+<tr><th scope="row">720p</th><td>93.5%</td><td>29.0%</td></tr>
+<tr><th scope="row">720p enlarged to 1080p</th><td>93.6%</td><td>28.6%</td></tr>
 </tbody>
 </table>
 </div>
-<p>These are the same crossings at two resolutions. At 720p all three failures were missed crossings, not wrong names. All four visitor crossings stayed unnamed, though one extra record carried a name. Four visitors are too few to tell how often a visitor would get someone else’s name.</p>
+<ul>
+<li><strong>Real pixels matter.</strong> Going from 480p to 720p helped a lot. Enlarging the 720p picture added almost nothing, because it adds no new detail.</li>
+<li><strong>Some faces should count for more.</strong> In version 18 I weighted each face by the distance between the eyes, how sharp the crop was and how far the head was turned.</li>
+</ul>
+<p class="table-note">The first column uses 3,895 observations from three real routes. The second uses nine short clips with half of the head masked, so compare it down the column and not across.</p>
+<h2 id="results">Result</h2>
+<p>I ran versions 18 and 19 on the same two new lab recordings. At 720p, correctly named staff crossings rose from 19 to 26 of 29.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Staff crossings named correctly by versions 18 and 19">
+<table><caption class="sr-only">Staff crossings named correctly by versions 18 and 19</caption>
+<thead><tr><th scope="col">Version</th><th scope="col">Entries</th><th scope="col">Exits</th><th scope="col">All staff</th></tr></thead>
+<tbody>
+<tr><th scope="row">18 at 720p</th><td>10 of 14</td><td>9 of 15</td><td>19 of 29</td></tr>
+<tr><th scope="row">19 at 720p</th><td>13 of 14</td><td>13 of 15</td><td>26 of 29</td></tr>
+<tr><th scope="row">18 at 480p</th><td>10 of 14</td><td>9 of 15</td><td>19 of 29</td></tr>
+<tr><th scope="row">19 at 480p</th><td>13 of 14</td><td>12 of 15</td><td>25 of 29</td></tr>
+</tbody>
+</table>
+</div>
+<p>These are the same crossings at two resolutions. At 720p, version 19’s three failures were all missed crossings, not wrong names. All four visitor crossings stayed unnamed, though one extra record carried a name. Four visitors are too few to tell how often a visitor would get someone else’s name.</p>
+<p>Two earlier changes also made a big difference. I measured both on five days of video from the CHIRLA office door at 720p.</p>
+<ul>
+<li><strong>Entries, version 13 to 14.</strong> Correct staff names rose from 11 to 28 of 32 when I pooled what the cameras saw and checked faces ten times a second near the door.</li>
+<li><strong>Exits, version 15 to 16.</strong> Correct staff names rose from 16 to 38 of 47 when I combined two builds and used clothes and the pattern of visits. One correct entry was lost.</li>
+</ul>
 <h2 id="limits">Limits</h2>
 <ul>
 <li>The recordings are staged, and I’d used the same room during development.</li>
@@ -105,7 +129,7 @@
 <h2>How I counted a crossing</h2>
 <p>For the final comparison I used two staged recordings from <a class="inline-link" href="https://www.tugraz.at/institute/icg/research/team-bischof/learning-recognition-surveillance/downloads/lab6">TU Graz’s ICG Lab6 dataset</a>. People crossed a line I marked on the floor plan. Some participants stood in for staff and the others for visitors. I used the first 40 seconds of each recording for enrolment.</p>
 <p>I matched each logged crossing to at most one labelled crossing in the same direction, allowing one second and 75 cm along the line. I <a class="inline-link" href="https://github.com/israr-karim/doorway-recognition/blob/main/doorway/scoring.py#L32-L39">checked the name afterwards</a>. That way, getting a name right couldn’t help the system pick which crossing to count.</p>
-<p>In my <a class="inline-link" href="https://github.com/israr-karim/doorway-recognition/blob/main/docs/test-plan.md">test plan</a> I set a target of 95% for entries and 95% for exits at both resolutions. A missed crossing or a blank staff name counts against the target. No visitor should get a staff name.</p>
+<p>In my <a class="inline-link" href="https://github.com/israr-karim/doorway-recognition/blob/main/docs/test-plan.md">test plan</a> I aimed for 95% in each direction. At 720p, version 19 reached 93% on entries and 87% on exits. A missed crossing or a blank staff name counts as a failure. No visitor should get a staff name.</p>
 <p>When I tightened the limits to 0.6 seconds and 45 cm, the 720p result fell to 23 of 29. The 95% Wilson interval for the original 26 of 29 is about 74% to 96%. That calculation treats crossings as independent, even though the same few people kept crossing.</p>
 <section class="matched" id="compare" aria-labelledby="comparison-title">
 <h2 id="comparison-title">Same footage, different rules</h2>
