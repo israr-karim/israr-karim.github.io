@@ -62,7 +62,7 @@
     "index.html#contact"
   ]
 ];
-  const start = {index:0,"grading-study":0,"office-vision":1,"bangla-study":2,"sign-language":3,experience:4};
+  const start = {index:0,"grading-study":0,"office-vision":1,"bangla-study":2,"sign-language":3,education:3,experience:4};
   let at=start[state]||0;
   const guide = document.createElement("aside");
   guide.className="guide"; guide.setAttribute("aria-label","Portfolio guide");
@@ -135,6 +135,7 @@
     "office-vision":["The doorway story started at a desk. Try v1.","My favourite side of a closed door? The other one."],
     "bangla-study":["If I ask for fish কাল, when do I get it?","Would you cancel an order or ask first?"],
     "sign-language":["Which part of the forecast did the model get to see?","Look at where the 32 frames came from."],
+    "education":["Ask Kazi where you got stuck. That’s the useful bit.","Have you found the four semesters of teaching?"],
     "experience":["Two projects called River. Which one do you mean?","I’d ask twice before counting the wrong team."]
   };
   const bubble=select(".pixie-speech"), line=select(".pixie-line"), hush=select(".pixie-hush");

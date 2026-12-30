@@ -13,7 +13,7 @@
     <meta property="og:title" content="Can an AI grader tell when two people will disagree?" />
     <meta property="og:description" content="I tested whether two AI graders could predict human disagreement on 976 short answers and 1,200 essays, and how much their uncertainty helped." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
+    <link rel="stylesheet" href="./portfolio.css?v=5ce823f4bd2d" />
     <script defer src="./evidence/points.js"></script><script defer src="./scatter.js"></script>
     
     
@@ -33,6 +33,7 @@
         <nav aria-label="Main navigation">
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
+          <a href="./education.html">Education</a>
           <a href="./experience.html">Experience</a>
           <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -115,6 +116,20 @@
 <p class="table-note">The baseline uses length and question set for short answers, and length alone for essays. Qwen returned one empty reply and one ambiguous confidence value, leaving 975 short answers and 1,199 essays. Gemma had all 976 and 1,200.</p>
 <p>Gemma’s stated uncertainty scored 0.584 on short answers, against 0.574 for the baseline. The <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/results/analysis__asap_sas__gemma_e4b.json#L32-L69">interval for that difference</a> ran from −0.051 to +0.068. I used 98.75% intervals for these comparisons because I tested four signals. The interval leaves room for either one to do better.</p>
 <p>Of the 16 comparisons, 15 intervals included zero. The one clear difference favoured the baseline. On short answers, <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/results/analysis__asap_sas__qwen9b.json#L64-L84">Qwen’s variation across prompt wordings</a> scored 0.494 against 0.575 for the baseline.</p>
+<h2 id="two-questions">Two questions stood out</h2>
+<p>I also looked at each question on its own. On <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/results/exploratory.md">question sets 5 and 6</a>, both graders’ uncertainty tracked human disagreement much better than on the full sample.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="AUROC on question sets 5 and 6">
+<table><caption class="sr-only">AUROC on question sets 5 and 6</caption>
+<thead><tr><th scope="col">Predictor</th><th scope="col">Set 5, Qwen</th><th scope="col">Set 5, Gemma</th><th scope="col">Set 6, Qwen</th><th scope="col">Set 6, Gemma</th></tr></thead>
+<tbody>
+<tr><th scope="row">Answer length</th><td>0.75</td><td>0.75</td><td>0.72</td><td>0.72</td></tr>
+<tr><th scope="row">Stated uncertainty</th><td>0.77</td><td>0.79</td><td>0.81</td><td>0.89</td></tr>
+<tr><th scope="row">Score entropy</th><td>0.80</td><td>0.73</td><td>0.91</td><td>0.77</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Set 5 has 66 answers and set 6 has 62, so the 95% intervals are wide. This is an exploratory look, with no correction for testing many questions.</p>
+<p>These two biology questions came with a list of points to look for in an answer. The other six sets didn’t have one in the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/src/gd/data.py#L56-L72">prompts supplied with the data</a>, and I didn’t add a scoring guide. It’s possible that a grader’s doubt becomes useful once it knows what to look for. I’d need to run the same answers with and without the list to find out.</p>
 <h2>What if I use all four signals together?</h2>
 <p>A grader already has a score by the time it asks for help. For this comparison, I added that score to the baseline, scaled to the range of allowed grades. I also included its square so the relationship could curve. Then I measured what changed when I added all four uncertainty signals.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Change in AUROC after adding all four uncertainty signals">
@@ -129,17 +144,16 @@
 </table>
 </div>
 <p>All four intervals include zero. The largest gain I saw was 0.021 for Qwen on short answers. A small benefit is still possible.</p>
-<h2>Two questions stood out</h2>
-<p>When I looked at the questions separately, the strongest results for stated uncertainty came from <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/results/exploratory.md">question sets 5 and 6</a>, which account for 128 of the 976 answers. Answer length worked well there too.</p>
-<p>I used the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/src/gd/data.py#L56-L72">prompts supplied with the data</a>. These two biology questions included a list of points to look for in an answer. The other six sets didn’t have that list. I didn’t supply a separate scoring guide for the short answers. I can’t tell from this comparison how much the extra guidance mattered.</p>
-<h2>What this leaves open</h2>
+<h2 id="limits">What this leaves open</h2>
+<p>The graders were weak, and that may be the real reason for my result. In my essay sample, two people agreed with each other at 0.51 on quadratic weighted kappa, where 1 is perfect agreement. Gemma agreed with a person at 0.38 and Qwen at about 0.22. A stronger grader’s doubts might be worth more. The next test I’d run gives a grader the official scoring guide and repeats the comparison.</p>
+<p>My baseline was weak too. Length and question scored about 0.575 on short answers, so failing to beat it also means that nothing I tried predicts disagreement well.</p>
 <p>With only two scores, I can’t tell whether the answer was genuinely unclear or one person simply made a mistake. I picked equal numbers of agreements and disagreements within each question set. In the original short-answer sets I used, disagreement ranged from about 3% to 19%. To say how many disagreements I could find in an hour of review, I’d need to test a fixed review budget at those original rates.</p>
-<p><a class="inline-link" href="https://arxiv.org/abs/2508.04105">Iyer et al. (2025)</a> studied whether the variety of GPT-4’s explanations tracks human disagreement. They controlled for length but left a direct comparison against a length baseline open. I used different models and signals and added essays, so I call this a conceptual replication. <a class="inline-link" href="https://doi.org/10.2139/ssrn.7731938">Shao (2026)</a> asked a related question on ELLIPSE using disagreement among a panel of AI graders.</p>
+<p><a class="inline-link" href="https://arxiv.org/abs/2508.04105">Iyer et al. (2025)</a> studied whether the variety of GPT-4’s explanations tracks human disagreement. They controlled for length but left a direct comparison against a length baseline open. I used different models and signals and added essays, so I call this a conceptual replication. <a class="inline-link" href="https://doi.org/10.2139/ssrn.7731938">Shao (2026)</a> asked a related question on ELLIPSE using disagreement among a panel of AI graders, and found that it added nothing beyond length and score. My essay result points the same way. What I add is the short answers, and signals that come from one grader’s own doubt.</p>
 <h2 id="check">How to check the numbers</h2>
 <p>See the <a class="inline-link" href="./evidence/grading-results.csv">results and intervals (CSV)</a> for both models on both datasets, including the difference between each signal and its baseline.</p>
 <p>Download the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/archive/d19ebe5087a4072142b53cb2747b881e1ab6b046.zip">source ZIP with the saved model outputs</a>, unzip it and follow <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty#reproduce-the-numbers">the README</a>. The first script fetches the datasets. The example there runs Qwen on short answers. For the plot on this page, use <code>results/raw/asap_sas__gemma_e4b.jsonl</code> as the raw input instead. You can repeat the analysis without a GPU. Running the graders again is a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/kaggle.md">separate step</a>.</p>
-<p>I committed the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan_prereg-v1.md">analysis plan</a> on 5 December 2026 before grading the evaluation sample. The repository was private then, so the date is my own record. A fresh Git clone of the public release looks for the private repository’s tag. The ZIP includes the file the analysis script checks instead.</p>
-<p class="table-note">I used an AI assistant to help plan the study, write and run the code, search for earlier work and draft the text. I made the study decisions. I’ve kept a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan.md#7-deviations-log">record of changes to the plan</a>.</p>
+<p>I committed the <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan_prereg-v1.md">analysis plan</a> on 5 December 2026 before grading the evaluation sample. The repository was private then, so the date is my own record.</p>
+<p class="table-note">I used an AI assistant to help plan the study, write and run the code, search for earlier work and draft the text. Two of the decisions I made were to count a finding only if it held for both models, and to call this a conceptual replication instead of claiming a new method. I take responsibility for the content. I’ve kept a <a class="inline-link" href="https://github.com/israr-karim/llm-grader-uncertainty/blob/d19ebe5087a4072142b53cb2747b881e1ab6b046/docs/analysis_plan.md#7-deviations-log">record of changes to the plan</a>.</p>
       </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </div>

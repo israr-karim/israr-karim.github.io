@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="Kazi Israrul Karim, Software Integration Engineer at Acme AI. I work on AI interviews for SuperAnnotate and study uncertainty in language and computer vision." />
+    <meta name="description" content="Kazi Israrul Karim, computer science graduate (BRAC University, 3.91/4.00) and Software Integration Engineer at Acme AI. I study uncertainty in language and computer vision." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/" />
     <link rel="canonical" href="https://israr-karim.github.io/" />
     <meta property="og:title" content="Kazi Israrul Karim · AI engineering and research" />
-    <meta property="og:description" content="Kazi Israrul Karim, Software Integration Engineer at Acme AI. I work on AI interviews for SuperAnnotate and study uncertainty in language and computer vision." />
+    <meta property="og:description" content="Kazi Israrul Karim, computer science graduate (BRAC University, 3.91/4.00) and Software Integration Engineer at Acme AI. I study uncertainty in language and computer vision." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
+    <link rel="stylesheet" href="./portfolio.css?v=5ce823f4bd2d" />
     
     <script defer src="./field.js"></script>
     <script defer src="./evidence/prices.js"></script><script defer src="./market.js?v=f5925f21930a"></script>
@@ -33,6 +33,7 @@
         <nav aria-label="Main navigation">
           <a href="#studies">Research</a>
           <a href="#thesis">Thesis</a>
+          <a href="#education">Education</a>
           <a href="./experience.html">Experience</a>
           <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -43,10 +44,10 @@
 <canvas id="field" aria-hidden="true"></canvas>
 <section class="hero" aria-labelledby="hero-heading">
 <div class="hero-copy">
-<p class="eyebrow">Software Integration Engineer at Acme AI <span>·</span> Dhaka</p>
+<p class="eyebrow">BSc in Computer Science and Engineering <span>·</span> BRAC University</p>
 <h1 id="hero-heading">Kazi Israrul <br>Karim<span class="name-period">.</span></h1>
 <p class="hero-intro">I’m deeply interested in how AI systems handle uncertainty in language and computer vision.</p>
-<p class="hero-focus">At SuperAnnotate, I integrate voice agents into our hiring platform and build tools that score interview responses and evaluate trainer profiles. I also build workflows that automatically flag conflicting annotations for human review.</p>
+<p class="hero-focus">I graduated with Highest Distinction (3.91 out of 4.00). I now work as a Software Integration Engineer at Acme AI in Dhaka. For SuperAnnotate, I integrate voice agents into a hiring platform, build tools that score interview answers and send conflicting annotations to a human reviewer.</p>
 <div class="hero-actions"><a class="button" href="#studies">Explore my research <span aria-hidden="true">→</span></a><a class="text-link" href="./experience.html">What I build at work <span aria-hidden="true">↗</span></a></div>
 </div>
 <div class="orbit">
@@ -73,8 +74,8 @@
 <div class="project-mark" aria-hidden="true"></div>
 <div class="project-card-copy">
 <h3>AI grading and human disagreement</h3>
-<p>I found two 64-word answers that Gemma gave full marks with the same confidence. The human scores differed for just one of them. Could I tell which one needed a second look?</p>
-<p class="project-note">976 short answers · 1,200 essays</p>
+<p>Can an AI grader tell which answers two people will score differently? Not reliably. I tested four uncertainty signals in two models. None reliably beat a simple guess based on the answer’s length and question.</p>
+<p class="project-note">2,176 responses · 2 models · Analysis planned in advance</p>
 <a class="text-link" href="./grading-study.html">Explore the results <span aria-hidden="true">→</span></a>
 </div>
 </article>
@@ -82,25 +83,66 @@
 <div class="project-mark" aria-hidden="true"></div>
 <div class="project-card-copy">
 <h3>Naming people at a doorway</h3>
-<p>It’s easy to see why my system struggled with exits. When you walk out of a room, you usually turn your back on the camera. I spent 19 versions working out when I had enough evidence to put down a name.</p>
-<p class="project-note">Lab6 at 720p · 19 → 25 → 26 of 29 correct</p>
-<a class="text-link" href="./office-vision.html">Follow the 19 versions <span aria-hidden="true">→</span></a>
+<p>My system named 26 of 29 staff crossings correctly on two new lab recordings and left all four visitor crossings unnamed. It missed my 95% target. People leaving a room turn their backs to the camera, so exits are harder.</p>
+<p class="project-note">Four cameras · 19 versions · Public research video</p>
+<a class="text-link" href="./office-vision.html">See the method and results <span aria-hidden="true">→</span></a>
 </div>
 </article>
 <article class="project-card" id="bangla-study">
 <div class="project-mark" aria-hidden="true"></div>
 <div class="project-card-copy">
 <h3>Double meanings in Bangla</h3>
-<p><span lang="bn">কাল</span> can mean yesterday or tomorrow. Imagine I placed an order yesterday and have another arriving tomorrow. If I asked you to cancel one, what would you ask me first?</p>
+<p><span lang="bn">কাল</span> can mean yesterday or tomorrow. When a request used a word like this, two of three AI agents usually picked a meaning and acted. When I left the detail out, they usually asked. I’m a native Bangla speaker.</p>
 <p class="project-note">Pilot · 30 requests · Awaiting speaker checks</p>
 <a class="text-link" href="./bangla-study.html">Try the example <span aria-hidden="true">→</span></a>
 </div>
 </article>
 </div>
-<p class="studies-note">I used AI assistants for code, analysis and drafting in these three projects. I made the study decisions and take responsibility for the results.</p>
+<p class="studies-note">I used AI assistants for code, analysis and drafting in these three projects and in the thesis repair. Each page says how. I take responsibility for the results.</p>
 </section>
 
 </div>
+<section class="work-section" id="thesis" aria-labelledby="thesis-heading">
+<div class="section-heading">
+<div><p class="section-index">Undergraduate thesis</p><h2 id="thesis-heading">Sign language video to text</h2></div>
+<p class="section-context">Five authors · February 2025 · Repaired in December 2026</p>
+</div>
+<article class="featured-project" id="sign-language-project">
+<div class="featured-copy">
+<p>For our group thesis at BRAC University, supervised by Dr. Farig Yousuf Sadeque, I wrote the ViViT and VideoMAE experiments on German Sign Language video.</p>
+<p>In 2026 I went back through my code and found faults. One of them meant the model saw only the end of each clip. So I built a simpler model, fixed the faults one at a time and tested it on 642 clips it had never seen.</p>
+<p>The word error rate fell from 0.886, with two of the faults left in, to 0.814. That’s a real gain on a model that’s still weak. It gets about one sign label in five right.</p>
+<div class="project-links"><a class="text-link" href="./sign-language.html">What I built, broke and repaired <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling">Code and results <span aria-hidden="true">↗</span></a></div>
+</div>
+<blockquote class="thesis-pull"><p>Almost all of the gain came with letting the model watch the whole clip.</p>
+<a class="text-link" href="./sign-language.html#results">See what each fix did <span aria-hidden="true">→</span></a></blockquote>
+</article>
+</section>
+<section class="work-section" id="education" aria-labelledby="education-heading">
+<div class="section-heading">
+<div><p class="section-index">Education</p><h2 id="education-heading">BRAC University</h2></div>
+<p class="section-context">Dhaka · 2021 to 2025</p>
+</div>
+<div class="work-lines">
+<article>
+<h3>BSc in Computer Science and Engineering</h3>
+<p>CGPA 3.91 out of 4.00, with Highest Distinction. A merit scholarship covered 75% of my tuition.</p>
+<p>I was on the Vice Chancellor’s List in seven semesters and the Dean’s List in three, out of 11.</p>
+<p>Our thesis was graded 96.5 out of 100.</p>
+<a class="text-link" href="./education.html">My years at BRAC <span aria-hidden="true">→</span></a>
+</article>
+<article>
+<h3>Teaching</h3>
+<p>I tutored data structures, algorithms and electronic circuits for four semesters. I ran tutorials, helped in labs and graded work.</p>
+<a class="text-link" href="./education.html#tutoring">What I taught <span aria-hidden="true">→</span></a>
+</article>
+<article>
+<h3>Awards and languages</h3>
+<p>At school I got A* in every O Level and International A Level subject, with Edexcel and Daily Star High Achiever awards.</p>
+<p>Bangla is my first language. I scored 8.0 in IELTS Academic in October 2026.</p>
+</article>
+</div>
+</section>
 <section class="work-section" id="work" aria-labelledby="work-heading">
 <div class="section-heading">
 <div><p class="section-index">Professional experience</p><h2 id="work-heading">What I build for SuperAnnotate</h2></div>
@@ -114,36 +156,21 @@
 </article>
 <article>
 <h3>Workflow automation</h3>
-<p>When annotators disagree, I want the reviewer to see all the answers. I built workflows to compare labels and send those cases for review. I also rebuilt about 40 automations for a new software version.</p>
+<p>When annotators disagree, I want the reviewer to see all the answers. I built workflows to compare labels and send those cases for review. I also built pipelines for speech data and automated bounding-box annotation, and rebuilt about 40 automations.</p>
 <a class="text-link" href="./experience.html#review">Data workflows <span aria-hidden="true">→</span></a>
 </article>
 <article>
 <h3>Assistant</h3>
-<p>I built the server that lets authorised staff use an AI assistant to look up and update platform data. When two projects have similar names, the assistant can ask which one they mean.</p>
+<p>I built the read-only server that lets authorised staff ask an AI assistant about platform data. When two projects have similar names, the assistant can ask which one they mean.</p>
 <a class="text-link" href="./experience.html#assistant">How the assistant works <span aria-hidden="true">→</span></a>
 </article>
 </div>
-</section>
-<section class="work-section" id="thesis" aria-labelledby="thesis-heading">
-<div class="section-heading">
-<div><p class="section-index">Undergraduate thesis</p><h2 id="thesis-heading">Sign language video to text</h2></div>
-<p class="section-context">Five authors · February 2025</p>
-</div>
-<article class="featured-project" id="sign-language-project">
-<div class="featured-copy">
-<p>For our group thesis at BRAC University, I wrote the ViViT and VideoMAE experiments to translate German Sign Language weather forecasts into German text.</p>
-<p>One notebook evaluated the translations on training data. I’ve documented why I can’t use that score and where my frame sampler went wrong.</p>
-<div class="project-links"><a class="text-link" href="./sign-language.html">Read the experiment review <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling">Code and notebooks <span aria-hidden="true">↗</span></a></div>
-</div>
-<blockquote class="thesis-pull"><p>For a 200-frame clip, my sampler picked all 32 frames from the last 33.</p>
-<a class="text-link" href="./sign-language.html#sampling">See the frame selection <span aria-hidden="true">→</span></a></blockquote>
-</article>
 </section>
 <section class="contact-section" id="contact" aria-labelledby="contact-heading">
 <div class="contact-copy">
 <p class="section-index">About and contact</p>
 <h2 id="contact-heading">Let’s connect.</h2>
-<p class="contact-description">I live in Dhaka and work for SuperAnnotate through Acme AI. At BRAC University, I spent four semesters tutoring data structures, algorithms and circuits. I’m always happy to talk through a problem with someone.</p>
+<p class="contact-description">I live in Dhaka and work for SuperAnnotate through Acme AI. I’m always happy to talk through a problem with someone.</p>
 <p class="contact-description">I love cats, and I follow tech stocks for fun. Show me a sudden dip on a graph and the first thing I want to know is what happened that day.</p>
 <p class="contact-description">If you’ve got a question about my work, a graph you can’t quite explain or a cat photo you think I should see, I’d love to hear from you.</p>
 <a class="contact-email" href="mailto:israrkarim08@gmail.com">israrkarim08@gmail.com <span aria-hidden="true">↗</span></a>

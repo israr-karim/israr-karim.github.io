@@ -1465,3 +1465,38 @@ body:has(.market-expanded[open]){overflow:hidden}
 
 @media(min-width:611px){.iteration .measurement small:before{content:' · '}}
 @media(max-width:610px){.iteration .measurement small{margin-top:4px}}
+
+/* Step diagrams and the research-only note */
+.flow {list-style:none;margin:28px 0 24px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px}
+.flow li,.paper .flow li + li {margin:0}
+#education h3 {margin-bottom:9px}
+.flow li {position:relative;border-top:2px solid var(--accent);padding-top:12px}
+.flow li:not(:last-child)::after {content:"→";position:absolute;top:-13px;right:-19px;font-size:15px;line-height:24px;color:var(--accent)}
+.flow strong {display:block;font:490 18px/1.25 var(--serif);letter-spacing:-.01em}
+.flow span {display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--muted)}
+.limits {border-left:2px solid var(--accent);padding-left:16px;margin-top:22px;font-size:15px;line-height:1.6;color:#433f39;max-width:68ch}
+.paper > ul {padding-left:20px;margin-top:14px}
+.paper > ul li + li {margin-top:7px}
+@media(max-width:700px) {
+ .flow {grid-auto-flow:row;grid-auto-columns:auto;gap:24px}
+ .flow li {border-top:0;border-left:2px solid var(--accent);padding:0 0 0 15px}
+ .flow li:not(:last-child)::after {content:"↓";top:auto;right:auto;bottom:-24px;left:-8px}
+}
+@media(max-width:365px) {
+ .site-header nav {gap:3px}
+ .site-header nav a {font-size:11.5px;letter-spacing:-.01em}
+}
+@media(max-width:345px) {
+ [data-page=index] .site-header {display:block}
+ [data-page=index] .site-header nav {margin-top:8px}
+}
+/* Education page */
+.taught {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin:26px 0 20px}
+.taught article {border-top:2px solid var(--accent);padding-top:13px;display:flex;flex-direction:column}
+.taught h3 {margin:0;font-size:21px}
+.taught .table-note {margin-top:6px}
+.taught article > p:not(.table-note) {margin:9px 0 13px;font-size:15px;line-height:1.6;color:#433f39}
+.taught .inline-link {margin-top:auto;align-self:start;font-size:14px}
+@media(max-width:700px) {
+ .taught {grid-template-columns:1fr;gap:28px}
+}

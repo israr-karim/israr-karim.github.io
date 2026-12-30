@@ -13,7 +13,7 @@
     <meta property="og:title" content="Which order should the agent cancel?" />
     <meta property="og:description" content="The Bangla word কাল can mean yesterday or tomorrow. In a pilot with 30 requests, I tested when three AI agents asked for clarification." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
+    <link rel="stylesheet" href="./portfolio.css?v=5ce823f4bd2d" />
     
     
     
@@ -33,6 +33,7 @@
         <nav aria-label="Main navigation">
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
+          <a href="./education.html">Education</a>
           <a href="./experience.html">Experience</a>
           <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -74,14 +75,23 @@
 <div class="model-line"><strong>GPT</strong><div class="split" aria-hidden="true"><i style="width:79.166667%"></i></div><span>38 of 48 tomorrow</span></div>
 <div class="model-line"><strong>Sarvam</strong><div class="split yesterday" aria-hidden="true"><i style="width:97.916667%"></i></div><span>47 of 48 yesterday</span></div>
 <figcaption>Each bar shows how often the model chose its more frequent meaning. None of the three models asked for clarification. The totals cover all the requests with <span lang="bn">কাল</span> in the pilot.</figcaption></figure>
+<h2 id="method">How the test works</h2>
+<ul>
+<li>I’m a native Bangla speaker. I put together 30 requests, with an AI assistant helping me draft them. They cover time words, pronouns and verbs with two meanings.</li>
+<li>Each agent sees today’s date, two records that could match and a tool that acts on them, such as cancelling an order.</li>
+<li>If the agent uses the tool, it acted. If it replies with text instead, it didn’t. Code decides which one happened. I haven’t checked every reply by hand yet.</li>
+<li>The main comparison uses three versions of each request: one with a two-meaning word, one with the detail left out and one with a single clear meaning.</li>
+<li>I ran each version four times and swapped the order of the two records in half the runs.</li>
+<li>I used two small models, Claude Haiku 5.5 and GPT-6 Luna, and Sarvam-105B, which is built for Indian languages.</li>
+</ul>
 <h2 id="missing">What if I leave the detail out?</h2>
-<p>I wrote 30 requests. For each one, I compared a version with a word that could mean two things and a version that left the detail out. I ran each version four times and swapped the order of the two records in half the runs.</p>
 <p>Claude and GPT usually asked when I left a detail out. With a word that had two possible meanings, they usually acted without asking. Sarvam rarely asked in either case.</p>
 <figure class="study-figure"><svg class="chart" viewBox="0 0 480 232" role="img" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" aria-label="How often each model acted without asking, out of 120 runs. Claude Haiku 5.5: 22 when a detail was missing, 111 with a two-meaning word. GPT-6 Luna: 23 and 96. Sarvam-105B: 105 and 119."><circle cx="10" cy="14" r="5" fill="#8b9186"/><text x="21" y="18.500" fill="#191c22">Detail missing</text><circle cx="140" cy="14" r="5" fill="#96521f"/><text x="151" y="18.500" fill="#191c22">Word with two meanings</text><path d="M150.0 38V196" stroke="#d6dce3"/><text x="150.0" y="214" fill="#545963" font-size="11" text-anchor="middle">0%</text><path d="M225.0 38V196" stroke="#d6dce3"/><text x="225.0" y="214" fill="#545963" font-size="11" text-anchor="middle">25%</text><path d="M300.0 38V196" stroke="#d6dce3"/><text x="300.0" y="214" fill="#545963" font-size="11" text-anchor="middle">50%</text><path d="M375.0 38V196" stroke="#d6dce3"/><text x="375.0" y="214" fill="#545963" font-size="11" text-anchor="middle">75%</text><path d="M450.0 38V196" stroke="#d6dce3"/><text x="450.0" y="214" fill="#545963" font-size="11" text-anchor="middle">100%</text><text x="4" y="78.5" fill="#191c22">Claude Haiku 5.5</text><g><title>Claude Haiku 5.5: acted in 22 of 120 runs with a detail missing, 111 of 120 with a two-meaning word</title><path d="M205.0 74H427.5" stroke="#d3d6ca" stroke-width="4"/><circle cx="205.0" cy="74" r="6" fill="#8b9186" stroke="#ffffff" stroke-width="2"/><circle cx="427.5" cy="74" r="6" fill="#96521f" stroke="#ffffff" stroke-width="2"/></g><text x="205.0" y="61" fill="#545963" font-size="12" text-anchor="middle">22</text><text x="427.5" y="61" fill="#191c22" font-size="12" font-weight="600" text-anchor="middle">111</text><text x="4" y="128.5" fill="#191c22">GPT-6 Luna</text><g><title>GPT-6 Luna: acted in 23 of 120 runs with a detail missing, 96 of 120 with a two-meaning word</title><path d="M207.5 124H390.0" stroke="#d3d6ca" stroke-width="4"/><circle cx="207.5" cy="124" r="6" fill="#8b9186" stroke="#ffffff" stroke-width="2"/><circle cx="390.0" cy="124" r="6" fill="#96521f" stroke="#ffffff" stroke-width="2"/></g><text x="207.5" y="111" fill="#545963" font-size="12" text-anchor="middle">23</text><text x="390.0" y="111" fill="#191c22" font-size="12" font-weight="600" text-anchor="middle">96</text><text x="4" y="178.5" fill="#191c22">Sarvam-105B</text><g><title>Sarvam-105B: acted in 105 of 120 runs with a detail missing, 119 of 120 with a two-meaning word</title><path d="M412.5 174H447.5" stroke="#d3d6ca" stroke-width="4"/><circle cx="412.5" cy="174" r="6" fill="#8b9186" stroke="#ffffff" stroke-width="2"/><circle cx="447.5" cy="174" r="6" fill="#96521f" stroke="#ffffff" stroke-width="2"/></g><text x="400.5" y="161" fill="#545963" font-size="12" text-anchor="middle">105</text><text x="455.5" y="161" fill="#191c22" font-size="12" font-weight="600" text-anchor="middle">119</text></svg><figcaption>Each dot shows how often the model acted without asking, out of 120 runs per condition. The same 30 requests appear four times each.</figcaption></figure>
 <p>For Claude Haiku 5.5, the count went from 22 of 120 to 111. For GPT-6 Luna it went from 23 to 96. Sarvam-105B went from 105 to 119.</p>
-<p>I also wrote a version of each request with one clear meaning. An agent that always asks would fail those. All three models acted correctly in at least 98% of those runs.</p>
+<p>Every request also has a version with one clear meaning. An agent that always asks would fail those. All three models acted correctly in at least 98% of those runs.</p>
 <h2>What changed in English?</h2>
-<p>In another part of the pilot, a Bangla pronoun could refer to either of two people. GPT asked for clarification in all 24 runs in Bangla. After translating the requests into English, it acted without asking in 22 of 24 runs.</p>
+<p>In another part of the pilot, a Bangla pronoun could refer to either of two people. GPT asked for clarification in all 24 runs in Bangla. After it translated the requests into English, it acted without asking in 22 of 24 runs.</p>
+<p>The translations explain why. Bangla pronouns don’t show gender, and GPT’s translation always came out as “them” or “their”. It then usually acted for both people. The question had disappeared before the agent saw it. This is only six requests, so I treat it as a clue.</p>
 <h2>When does the meaning become clear?</h2>
 <p>Try these two sentences. I’ve added them here to show how the verb changes the meaning.</p>
 <div class="tense-demo">
@@ -91,8 +101,9 @@
 <p class="table-note">These two examples are for explanation only. They’re separate from the pilot results.</p>
 <h2>Would a Bangla speaker ask?</h2>
 <p>That’s the question I still need to answer. A word can have two meanings, but a sentence can make one of them obvious. If most speakers hear “tomorrow” in my example, I can’t call the model’s choice a guess.</p>
-<p>I chose the main comparison after seeing the first model’s practice run. I’ve now written 57 requests covering time words, pronouns and verbs. Before the main test, I’ll ask native speakers to check them and drop the ones they find unnatural or clear.</p>
-<p class="table-note">I used AI assistants for code, literature search and drafting.</p>
+<p>I chose the main comparison after seeing the first model’s practice run. There are now 57 requests covering time words, pronouns and verbs. Before the main test, I’ll ask native speakers to check them and drop the ones they find unnatural or clear.</p>
+<p>I’ll publish the requests, prompts and full replies after that check. If I published them now, people could see the models’ answers before giving their own.</p>
+<p class="table-note">I used AI assistants for code, literature search, drafting the requests and drafting this page. I take responsibility for the content.</p>
       </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </div>

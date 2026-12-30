@@ -15,6 +15,7 @@ Static HTML, responsive CSS and JavaScript. The site includes local fonts, SVG a
 - `office-vision.html` — method, results and limits of the vision project.
 - `bangla-study.html` — early findings from the Bangla double-meanings study.
 - `experience.html` — professional experience.
+- `education.html` — degree, tutoring and how it led to AI.
 - `assets/kazi-israrul-karim-cv.pdf` — general CV.
 - `sign-language.html` — thesis experiments and frame selection.
 - `portfolio.css` — shared layout, responsive styles, and accessibility preferences.

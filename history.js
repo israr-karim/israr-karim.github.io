@@ -11,7 +11,7 @@
     select('#chapter-no').textContent=showAll?'All versions · newest first':name+' · '+(current+1)+' of '+chapters.length;
     full.textContent=showAll?'One chapter at a time':'Read all versions';
     previous.disabled=!current;
-    next.textContent=current===chapters.length-1?'Compare scores ↓':'Older chapter →';
+    next.textContent=current===chapters.length-1?'Compare scores ↑':'Older chapter →';
     select('.turn-page').hidden=showAll;
   }
   function choose(index,showAll=false){

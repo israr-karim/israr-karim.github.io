@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="My ViViT and VideoMAE experiments for our BRAC University thesis, what went wrong in evaluation and which results I can use." />
+    <meta name="description" content="My sign language experiments for our BRAC University thesis, the faults I found in them, and a repaired model tested on 642 unseen clips." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/sign-language.html" />
     <link rel="canonical" href="https://israr-karim.github.io/sign-language.html" />
     <meta property="og:title" content="Translating sign language video into text" />
-    <meta property="og:description" content="My ViViT and VideoMAE experiments for our BRAC University thesis, what went wrong in evaluation and which results I can use." />
+    <meta property="og:description" content="My sign language experiments for our BRAC University thesis, the faults I found in them, and a repaired model tested on 642 unseen clips." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
+    <link rel="stylesheet" href="./portfolio.css?v=5ce823f4bd2d" />
     
     
     
@@ -33,6 +33,7 @@
         <nav aria-label="Main navigation">
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
+          <a href="./education.html">Education</a>
           <a href="./experience.html">Experience</a>
           <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -40,7 +41,7 @@
       </header>
       <main id="main" class="paper">
 <p class="back"><a href="./index.html#thesis">← Back to the thesis summary</a></p>
-<div class="paper-start"><div><p class="section-index">Undergraduate thesis · BRAC University · February 2025</p>
+<div class="paper-start"><div><p class="section-index">Undergraduate thesis · BRAC University · 2025, repaired in 2026</p>
 <h1>Translating sign language video into text</h1></div><div class="orbit">
 <canvas id="keys" aria-hidden="true"></canvas>
 <div class="key-links" role="group" aria-label="Keyboard shortcuts to my work">
@@ -54,11 +55,32 @@
 <div class="model-actions"><span id="keys-hint" aria-hidden="true">Press a key to explore</span>
 <button id="motion" type="button" hidden>Pause motion</button></div>
 </div></div>
-<p class="lede">Try following a weather forecast if you only get to see the last few seconds. That’s close to what I asked my model to do. When I went back through my thesis code, I found that a 200-frame video could lose its first 167 frames before the model saw it.</p>
-<div class="project-links"><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/experiment_review.md">Experiment review <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling">Code and notebooks <span aria-hidden="true">↗</span></a><a class="text-link" href="https://dspace.bracu.ac.bd/items/1fadc573-ccaa-4928-ad29-93b2f7279b0c">University record <span aria-hidden="true">↗</span></a></div>
-<h2>What I built</h2>
+<p class="lede">In 2025 I built models to turn sign language video into text. In 2026 I checked my own code and found that they often saw only the last second or so of a clip. I fixed the faults, trained a simpler model and tested it on 642 clips it had never seen. The error fell from 0.886 to 0.814.</p>
+<div class="project-links"><a class="text-link" href="#results">Results <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/repaired_baseline_results.md">Full results and limits <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/israr-karim/sign-language-video-modeling">Code and notebooks <span aria-hidden="true">↗</span></a><a class="text-link" href="https://dspace.bracu.ac.bd/items/1fadc573-ccaa-4928-ad29-93b2f7279b0c">University record <span aria-hidden="true">↗</span></a></div>
+<ol class="flow" aria-label="The project in three steps">
+<li><strong>Build</strong><span>2025. Video models for our group thesis.</span></li>
+<li><strong>Check</strong><span>November 2026. A review of my code found four main faults.</span></li>
+<li><strong>Repair</strong><span>December 2026. A simple model tested one fix at a time.</span></li>
+</ol>
+<h2 id="results">What the repair showed</h2>
+<p>I trained four versions of the same small model. Each one added a fix. I trained every version three times and averaged the scores.</p>
+<figure class="study-figure"><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 246" role="img" font-family="-apple-system, 'Segoe UI', sans-serif" font-size="13" aria-label="Word error rate on 642 test clips, lower is better. One fixed sentence 0.943. Two faults left in 0.886. Whole clip 0.813. Whole clip and token order 0.808. Whole clip, token order and picture grid 0.814."><path d="M183.3 12V206" stroke="#d6dce3"/><text x="183.3" y="224" fill="#545963" font-size="11" text-anchor="middle">0.80</text><path d="M266.7 12V206" stroke="#d6dce3"/><text x="266.7" y="224" fill="#545963" font-size="11" text-anchor="middle">0.85</text><path d="M350.0 12V206" stroke="#d6dce3"/><text x="350.0" y="224" fill="#545963" font-size="11" text-anchor="middle">0.90</text><path d="M433.3 12V206" stroke="#d6dce3"/><text x="433.3" y="224" fill="#545963" font-size="11" text-anchor="middle">0.95</text><text x="4" y="34.5" fill="#191c22">One fixed sentence</text><g><title>One fixed sentence: 0.943</title><circle cx="421.7" cy="30" r="4.5" fill="#96521f" stroke="#ffffff" stroke-width="2"/></g><text x="430.7" y="34.5" fill="#191c22" font-size="12">0.943</text><text x="4" y="73.5" fill="#191c22">Two faults left in</text><g><title>Two faults left in: 0.886 (95% interval 0.875 to 0.896)</title><path d="M308.3 69H343.3" stroke="#96521f" stroke-width="2" stroke-linecap="round"/><circle cx="326.7" cy="69" r="4.5" fill="#96521f" stroke="#ffffff" stroke-width="2"/></g><text x="352.3" y="73.5" fill="#191c22" font-size="12">0.886</text><text x="4" y="112.5" fill="#191c22">Whole clip</text><g><title>Whole clip: 0.813 (95% interval 0.800 to 0.823)</title><path d="M183.3 108H221.7" stroke="#204d80" stroke-width="2" stroke-linecap="round"/><circle cx="205.0" cy="108" r="4.5" fill="#204d80" stroke="#ffffff" stroke-width="2"/></g><text x="230.7" y="112.5" fill="#191c22" font-size="12">0.813</text><text x="4" y="151.5" fill="#191c22">+ token order</text><g><title>+ token order: 0.808 (95% interval 0.794 to 0.819)</title><path d="M173.3 147H215.0" stroke="#204d80" stroke-width="2" stroke-linecap="round"/><circle cx="196.7" cy="147" r="4.5" fill="#204d80" stroke="#ffffff" stroke-width="2"/></g><text x="224.0" y="151.5" fill="#191c22" font-size="12">0.808</text><text x="4" y="190.5" fill="#191c22">+ picture grid</text><g><title>+ picture grid: 0.814 (95% interval 0.802 to 0.825)</title><path d="M186.7 186H225.0" stroke="#204d80" stroke-width="2" stroke-linecap="round"/><circle cx="206.7" cy="186" r="4.5" fill="#204d80" stroke="#ffffff" stroke-width="2"/></g><text x="234.0" y="190.5" fill="#191c22" font-size="12">0.814</text><text x="300" y="241" fill="#545963" font-size="11" text-anchor="middle">Word error rate. Lower is better.</text></svg><figcaption>Word error rate counts wrong, missing and extra labels against the correct sequence. 0 is perfect. The lines show 95% bootstrap intervals over the 642 test clips. “One fixed sentence” gives the same two labels for every clip.</figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="What each fix changed">
+<table><caption class="sr-only">What each fix changed</caption>
+<thead><tr><th scope="col">Fix added</th><th scope="col">Change in error</th><th scope="col">What I can say</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read the whole clip</th><td>−0.073</td><td>Nearly all of the gain</td></tr>
+<tr><th scope="row">Read the patches in the right order</th><td>−0.005</td><td>No clear difference</td></tr>
+<tr><th scope="row">Keep more picture detail</th><td>+0.006</td><td>No clear difference</td></tr>
+</tbody>
+</table>
+</div>
+<p>All three fixes together changed the error by −0.072, with a 95% interval from −0.081 to −0.063. I wrote the <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/repair_plan.md">plan</a> and the rules for judging it before any test clip was scored. The last two changes are about the size of the differences between training runs.</p>
+<p>The model is still weak. It gets about one sign label in five right and leaves out about six in ten. It beats guessing, and that’s all I’d claim. The video encoder was trained on everyday actions and I kept it fixed. That may be why it misses so many signs, but I haven’t tested it.</p>
+<p class="table-note">The 0.886 comes from a small model that copies two of my old faults. It isn’t our thesis model’s score. I haven’t used the official scoring script, so these numbers can’t be compared with published ones. Every signer in the test set also appears in training.</p>
+<h2 id="built">What I built in 2025</h2>
 <p>We worked with videos of German Sign Language weather forecasts from PHOENIX-2014T. I tried two tasks. One was to translate a video into a German sentence. The other was to predict a sequence of glosses, the labels used to represent individual signs.</p>
-<p>Five of us worked on this thesis. I wrote the ViViT and VideoMAE experiments. One notebook also evaluated translations on the training set. I’ve kept the notebook so you can see the mistake. That score can’t tell me how well the model would translate a new video.</p>
+<p>Five of us worked on this thesis, supervised by Dr. Farig Yousuf Sadeque. I wrote the ViViT and VideoMAE experiments on this page. The thesis was graded 96.5 out of 100.</p>
 <figure class="exhibit source-fig" id="frames">
 <div class="exhibit-head"><span class="micro">PHOENIX-2014T · Six dataset examples</span></div>
 <div class="six"><div><div class="strip"><img src="./evidence/figure5.png" alt="Six separate examples of German Sign Language interpreters in the PHOENIX-2014T weather dataset." width="3259" height="2031" loading="lazy"></div></div><div aria-hidden="true"><div class="strip"><img src="./evidence/figure5.png" alt="Six separate examples of German Sign Language interpreters in the PHOENIX-2014T weather dataset." width="3259" height="2031" loading="lazy"></div></div></div>
@@ -74,20 +96,23 @@
 </figure>
 <p>In the <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/notebooks/01_vivit_translation.ipynb">ViViT translation experiment</a>, I used a pretrained video encoder. I wanted the model to pay more attention to the signer’s hands and upper body and keep track of how they moved over time.</p>
 <p>I connected the video features to a Transformer decoder that produces one token at a time. I used German BERT’s word embeddings in the decoder. I also tried <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/notebooks/03_videomae_experiment.ipynb">VideoMAE</a> as a second video encoder.</p>
-<h2 id="sampling">What the model actually saw</h2>
-<p>For a clip with 200 frames, my sampler picked all 32 from the last 33. The model saw only the end of the clip, but I still asked it to translate the whole sentence.</p>
+<h2 id="sampling">What I found when I checked</h2>
+<p>For a clip with 200 frames, my sampler picked all 32 from the last 33. The model saw only the end of the clip, but I still asked it to translate the whole sentence. This is the fault that mattered most when I tested the fixes.</p>
 <figure class="exhibit sequence"><div class="exhibit-head"><span class="micro">Sampler check · 200 frames</span></div><div class="tiles" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b class="kept"></b><b></b><b class="kept"></b></div>
 <div class="tilekey"><span>168 skipped</span><span>32 kept</span></div>
 <figcaption>Read across each row from left to right. Counting from zero, the <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/notebooks/01_vivit_translation.ipynb">sampler</a> kept frames 167 through 197 and frame 199. This is a check of the code with an example length.</figcaption></figure>
-<p>I also grouped ViViT’s output incorrectly. The encoder processes pairs of frames. With 32 frames, I should have removed the classification token and kept 16 groups of 196 patches. My <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/src/sign_language_lab/vivit_translation.py#L124-L140">code</a> kept that token, dropped a patch and made 32 groups of 98.</p>
+<p>I also grouped ViViT’s output incorrectly. Fixing this made no clear difference in the repaired model, but it did break part of the original design. The encoder processes pairs of frames. With 32 frames, I should have removed the classification token and kept 16 groups of 196 patches. My <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/src/sign_language_lab/vivit_translation.py#L124-L140">code</a> kept that token, dropped a patch and made 32 groups of 98.</p>
 <p>That affected the <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/src/sign_language_lab/attention.py#L17-L42">upper-body attention</a> I’d added. I added a bias to the first 117 positions to give them more weight at the start. With only 98 positions in each group, every position got the same boost. The boost cancelled out when the weights were normalised. The weights could still change during training.</p>
-<h2>Which results can I use?</h2>
+<h2>Which of the old results can I use?</h2>
+<p>None of them as a measure of how well the model works on new video.</p>
 <p>The translation notebook recorded a BLEU score of 0.7481 on a scale from 0 to 1, using 500 examples. The code loaded them from the training data. In an earlier check I’d also used two of the ten training clips for validation. I haven’t reproduced the original scores.</p>
 <p>The <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/notebooks/02_vivit_gloss_recognition.ipynb">gloss experiment</a> recorded a word error rate of 94.72% on 642 test examples. That was a poor result for predicting sign labels. It measures a different task from translating the sentence.</p>
 <p>The final VideoMAE run logged 200 training-batch errors. The code skipped the failed batches, so the loss stayed at zero. That run didn’t show that the model had learnt anything.</p>
-<h2>What I’d check first in a new run</h2>
-<p>I’d check that each video belongs to just one split, sample across the full clip and fix the patch layout. Then I’d compare the upper-body attention with simply averaging the patches on the same clips.</p>
-<p>The <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/thesis.md">thesis</a> discusses real-time translation. These notebooks don’t establish that speed. I’ve kept the <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/reproduction.md">reproduction notes</a> with the code, including which checkpoints and data preparation steps are missing.</p>
+<h2>What I’d try next</h2>
+<p>I’d train the video encoder on sign language instead of keeping it fixed, and test on signers the model hasn’t seen. I’d also save every prediction so that other people can recompute the intervals.</p>
+<p>The <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/thesis.md">thesis</a> discusses real-time translation. These notebooks don’t establish that speed, and neither does the repaired model. The <a class="inline-link" href="https://github.com/israr-karim/sign-language-video-modeling/blob/main/docs/reproduction.md">reproduction notes</a> list which old checkpoints and data steps are missing.</p>
+<h2>Who did what</h2>
+<p>I wrote the 2025 ViViT and VideoMAE experiments. For the 2026 review and repair, I used AI assistants to check the code, write much of the new code and draft the documents. I decided to run the repair and to publish what it showed, and I take responsibility for it.</p>
 <p class="table-note">Our thesis was <cite>Advancements in Real-Time Sign Language Translation</cite>, by Eshtiak Alam Shihab, Md Shamsur Shafi Nur E Aziz, Kazi Israrul Karim, Tashfia Saad and Neelavro Shafin Qais.</p>
       </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>

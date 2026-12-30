@@ -6,14 +6,14 @@
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfa" />
     <meta name="robots" content="index, follow" />
-    <meta name="description" content="How I connected an AI assistant to platform data so staff can look up and update records, and my work on interviews, staffing and pay at sme.careers." />
+    <meta name="description" content="How I connected an AI assistant to platform data so staff can look things up safely, and my work on interviews, training data, staffing and pay." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://israr-karim.github.io/experience.html" />
     <link rel="canonical" href="https://israr-karim.github.io/experience.html" />
     <meta property="og:title" content="My work for SuperAnnotate LLC" />
-    <meta property="og:description" content="How I connected an AI assistant to platform data so staff can look up and update records, and my work on interviews, staffing and pay at sme.careers." />
+    <meta property="og:description" content="How I connected an AI assistant to platform data so staff can look things up safely, and my work on interviews, training data, staffing and pay." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="stylesheet" href="./portfolio.css?v=b966d56b302e" />
+    <link rel="stylesheet" href="./portfolio.css?v=5ce823f4bd2d" />
     
     
     
@@ -33,6 +33,7 @@
         <nav aria-label="Main navigation">
           <a href="./index.html#studies">Research</a>
           <a href="./index.html#thesis">Thesis</a>
+          <a href="./education.html">Education</a>
           <a aria-current="page" href="./experience.html">Experience</a>
           <a href="https://israr-karim.github.io/assets/kazi-israrul-karim-cv.pdf">CV</a>
           <a href="./index.html#contact">Contact <span aria-hidden="true">↗</span></a>
@@ -56,14 +57,24 @@
 </div></div>
 <p class="lede">If you’ve ever wondered what happens between starting an interview and hearing the first question, that’s part of my job. I work for SuperAnnotate through Acme AI and I’m one of the main developers of <a class="inline-link" href="https://sme.careers/">sme.careers</a>, where we recruit people for AI projects. I also build pipelines for training data and tools for the people who review it.</p>
 <div class="role"><h2>Software Integration Engineer</h2><p>Acme AI · May 2025 to present</p></div>
+<h3 id="platform-totals">The platform</h3>
+<p>By December 2026, more than 500,000 candidates had registered on sme.careers and more than 370,000 AI interviews had been completed. Those are totals for the whole platform. The company code is private.</p>
 <h3 id="assistant">When two projects have similar names</h3>
-<p>Authorised staff can ask the AI assistant to look up or update platform data. A small difference in a project name can mean the assistant updates the wrong record.</p>
+<p>Authorised staff can ask an AI assistant about platform data. A small difference in a project name can mean the assistant answers about the wrong one.</p>
 <p>I built the server that connects the assistant to the platform. When a request matches several people or projects, the server returns the options so the assistant can ask for clarification, even if one match looks much stronger.</p>
-<p>For example, suppose we have two projects called River North and River South. If someone asks how many people are on River, the assistant can ask which one they mean.</p>
+<ol class="flow" aria-label="How a staff question gets an answer">
+<li><strong>Question</strong><span>“How many people are on River?”</span></li>
+<li><strong>Assistant</strong><span>Picks a tool on my server.</span></li>
+<li><strong>Server</strong><span>Finds River North and River South and returns both.</span></li>
+<li><strong>Assistant</strong><span>Asks which one they mean.</span></li>
+</ol>
+<p>I made the server read-only. It can’t change a record, so a misunderstanding can give someone a wrong answer but can’t damage the data. The cost is that staff still make changes in the admin pages.</p>
 <p class="table-note">I used the Model Context Protocol, TypeScript and PostgreSQL. The project names in this example are made up.</p>
 <h3 id="review">When annotators disagree</h3>
 <p>Sometimes several people label the same item. If I keep just one answer, the person reviewing the data can’t see where the others disagreed. I built workflows that compare the answers and send disagreements to a reviewer.</p>
-<p>I rebuilt about 40 automated workflows to support a new software version and reduce the load on the database. I also built pipelines for speech and human feedback data and automated bounding-box annotation.</p>
+<p>I also rebuilt about 40 automated workflows to support a new software version and reduce the load on the database.</p>
+<h3 id="training-data">Data for training AI models</h3>
+<p>I built pipelines that prepare speech data and human feedback data. I also automated bounding-box annotation, the step where objects in an image are marked with rectangles.</p>
 <p class="table-note">I used Python and SQL for the data work.</p>
 <h3 id="interviews">Live interviews</h3>
 <p>The interviewer asks questions specific to the job and scores the answers. I connected the voice agents to the backend services that keep track of the interview and the rest of the application.</p>
@@ -73,12 +84,10 @@
 <p>I built features for applications, onboarding and staffing projects. On the finance side, I worked on pay rates and earnings, including who can make changes and how we keep a history of them.</p>
 <p>I connected payroll and time tracking services to the platform and maintained AWS services for queued jobs, storage and deployment.
 </p>
-<h3>Platform totals</h3>
-<p>By December 2026, more than 500,000 candidates had registered on sme.careers and more than 370,000 AI interviews had been completed. Those are totals for the whole platform. The company code is private.</p>
 <div class="role"><h2>Quality Assurance Associate, AI/ML Data</h2><p>Acme AI, working for SuperAnnotate LLC · February to May 2025</p></div>
 <p>I managed day-to-day quality checks on five client projects, gave feedback to annotation teams and evaluated language model outputs. The work covered text, code, images and video.</p>
 <div class="role"><h2>Student Tutor</h2><p>BRAC University · Four semesters</p></div>
-<p>I taught tutorials and labs in data structures, algorithms and circuits.</p>
+<p>I taught tutorials and labs in data structures, algorithms and electronic circuits, and graded work. <a class="inline-link" href="./education.html#tutoring">What I taught and what it taught me</a>.</p>
       </main>
       <footer class="site-footer"><p>© 2026 Kazi Israrul Karim</p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
     </div>
